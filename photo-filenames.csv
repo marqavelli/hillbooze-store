@@ -1,0 +1,85 @@
+ID,Drink Name,Category,Size,Price (KES),Exact Local Photo Path (.jpg or .png)
+1,Jack Daniel's Old No. 7,Whisky,700ml,4200,images/jack-daniels-old-no-7.jpg
+2,Glenfiddich 15 Years Solera,Whisky,750ml,10500,images/glenfiddich-15-years.jpg
+3,Southern Comfort Original,Liqueurs,750ml,2900,images/southern-comfort-original.jpg
+4,Malfy Gin Originale,Gin,750ml,4600,images/malfy-gin-originale.jpg
+5,Cellar Cask Natural Lively White,Wine,750ml,1350,images/cellar-cask-natural-white.jpg
+6,Bacardi Carta Blanca,Rum,750ml,2650,images/bacardi-carta-blanca.jpg
+7,Johnnie Walker Black Label 12Y,Whisky,750ml,4400,images/johnnie-walker-black-label.jpg
+8,Johnnie Walker Red Label,Whisky,750ml,2450,images/johnnie-walker-red-label.jpg
+9,Johnnie Walker Double Black,Whisky,750ml,5600,images/johnnie-walker-double-black.jpg
+10,Johnnie Walker Gold Label Reserve,Whisky,750ml,7800,images/johnnie-walker-gold-reserve.jpg
+11,Jameson Original Irish Whiskey,Whisky,750ml,3450,images/jameson-irish-whiskey.jpg
+12,Jameson Black Barrel,Whisky,750ml,4950,images/jameson-black-barrel.jpg
+13,Glenfiddich 12 Years,Whisky,750ml,6800,images/glenfiddich-12-years.jpg
+14,Glenfiddich 18 Years,Whisky,750ml,15500,images/glenfiddich-18-years.jpg
+15,The Glenlivet 12 Years,Whisky,750ml,6900,images/the-glenlivet-12-years.jpg
+16,The Glenlivet Founder's Reserve,Whisky,750ml,5300,images/the-glenlivet-founders-reserve.jpg
+17,Chivas Regal 12 Years,Whisky,750ml,4500,images/chivas-regal-12-years.jpg
+18,Ballantine's Finest,Whisky,750ml,2450,images/ballantines-finest.jpg
+19,William Lawson's Scotch,Whisky,750ml,2150,images/william-lawsons.jpg
+20,Grant's Triple Wood,Whisky,750ml,2300,images/grants-triple-wood.jpg
+21,The Famous Grouse,Whisky,750ml,2350,images/famous-grouse.jpg
+22,The Singleton of Dufftown 12Y,Whisky,750ml,6200,images/singleton-12-years.jpg
+23,Black & White Scotch Whisky,Whisky,750ml,1750,images/black-and-white-whisky.jpg
+24,VAT 69 Blended Scotch,Whisky,750ml,1850,images/vat-69.jpg
+25,Jim Beam Kentucky Bourbon,Whisky,750ml,2850,images/jim-beam-white.jpg
+26,Jack Daniel's Tennessee Honey,Whisky,700ml,4350,images/jack-daniels-honey.jpg
+27,Monkey Shoulder Blended Malt,Whisky,700ml,5600,images/monkey-shoulder.jpg
+28,Gilbey's London Dry Gin,Gin,750ml,1650,images/gilbeys-london-dry-gin.jpg
+29,Gordon's London Dry Gin,Gin,750ml,2350,images/gordons-london-dry-gin.jpg
+30,Gordon's Premium Pink Gin,Gin,750ml,2550,images/gordons-pink-gin.jpg
+31,Tanqueray London Dry Gin,Gin,750ml,3600,images/tanqueray-london-dry.jpg
+32,Tanqueray No. Ten,Gin,750ml,5400,images/tanqueray-no-ten.jpg
+33,Bombay Sapphire Gin,Gin,750ml,3700,images/bombay-sapphire.jpg
+34,Beefeater London Dry Gin,Gin,750ml,2950,images/beefeater-london-dry.jpg
+35,Beefeater Pink Strawberry Gin,Gin,750ml,3100,images/beefeater-pink.jpg
+36,Hendrick's Gin,Gin,700ml,5900,images/hendricks-gin.jpg
+37,Chrome Dry Gin,Gin,750ml,850,images/chrome-gin.jpg
+38,Best London Dry Gin,Gin,750ml,1050,images/best-london-dry-gin.jpg
+39,KO (Kenyan Originals) Classic Gin,Gin,750ml,3600,images/ko-kenyan-originals-gin.jpg
+40,Smirnoff No. 21 Red Vodka,Vodka,750ml,1750,images/smirnoff-red-vodka.jpg
+41,Absolut Blue Vodka,Vodka,750ml,2750,images/absolut-blue-vodka.jpg
+42,Cîroc Ultra-Premium Vodka,Vodka,750ml,5600,images/ciroc-snap-frost.jpg
+43,Grey Goose Vodka,Vodka,750ml,5900,images/grey-goose-vodka.jpg
+44,Chrome Vodka,Vodka,750ml,800,images/chrome-vodka.jpg
+45,Kibao Vodka,Vodka,750ml,850,images/kibao-vodka.jpg
+46,Flirt Vodka Original,Vodka,750ml,1500,images/flirt-vodka.jpg
+47,SKYY Vodka,Vodka,750ml,2350,images/skyy-vodka.jpg
+48,Kenya Cane Smooth (KC),Rum,750ml,900,images/kenya-cane-smooth.jpg
+49,Kenya Cane Pineapple Fusion,Rum,750ml,950,images/kenya-cane-pineapple.jpg
+50,Captain Morgan Original Spiced Gold,Rum,750ml,2450,images/captain-morgan-spiced-gold.jpg
+51,Captain Morgan Dark Rum,Rum,750ml,2600,images/captain-morgan-dark-rum.jpg
+52,Malibu Caribbean Coconut Rum,Rum,750ml,2400,images/malibu-coconut-rum.jpg
+53,Myers's Original Dark Rum,Rum,750ml,3200,images/myerss-original-dark-rum.jpg
+54,Konyagi Spirit,Rum,750ml,1250,images/konyagi-spirit.jpg
+55,Four Cousins Natural Sweet Red,Wine,750ml,1350,images/four-cousins-sweet-red.jpg
+56,Four Cousins Natural Sweet White,Wine,750ml,1350,images/four-cousins-sweet-white.jpg
+57,Four Cousins Natural Sweet Rosé,Wine,750ml,1350,images/four-cousins-sweet-rose.jpg
+58,Robertson Winery Natural Sweet Red,Wine,750ml,1450,images/robertson-winery-sweet-red.jpg
+59,Drostdy-Hof Claret Select,Wine,750ml,1400,images/drostdy-hof-claret-select.jpg
+60,Concha y Toro Frontera Cabernet,Wine,750ml,1500,images/frontera-cabernet-sauvignon.jpg
+61,Nederburg Baronne Red,Wine,750ml,1850,images/nederburg-baronne.jpg
+62,4th Street Natural Sweet Red,Wine,750ml,1200,images/4th-street-sweet-red.jpg
+63,Cellar Cask Johannisberger Red,Wine,750ml,1350,images/cellar-cask-johannisberger-red.jpg
+64,Luc Belaire Rare Rosé,Wine,750ml,5200,images/belaire-luxe-rose.jpg
+65,Moët & Chandon Brut Impérial,Wine,750ml,9800,images/moet-chandon-imperial.jpg
+66,Hennessy Very Special (VS),Cognac & Brandy,700ml,6800,images/hennessy-vs.jpg
+67,Hennessy V.S.O.P Privilège,Cognac & Brandy,700ml,10800,images/hennessy-vsop.jpg
+68,Martell VS Single Distillery,Cognac & Brandy,700ml,6200,images/martell-vs.jpg
+69,Viceroy 5 Years Brandy,Cognac & Brandy,750ml,1950,images/viceroy-5-years-brandy.jpg
+70,Richot Brandy,Cognac & Brandy,750ml,1650,images/richot-brandy.jpg
+71,Amarula Cream Liqueur,Liqueurs,750ml,2650,images/amarula-cream.jpg
+72,Baileys Original Irish Cream,Liqueurs,750ml,3200,images/baileys-original-irish-cream.jpg
+73,Jägermeister Herbal Liqueur,Liqueurs,700ml,3300,images/jagermeister.jpg
+74,Jose Cuervo Especial Gold Tequila,Tequila,750ml,3100,images/jose-cuervo-especial-gold.jpg
+75,Jose Cuervo Especial Silver,Tequila,750ml,3000,images/jose-cuervo-silver.jpg
+76,Olmeca Altos Plata Tequila,Tequila,750ml,3950,images/olmeca-altos-plata.jpg
+77,Don Julio Blanco Tequila,Tequila,750ml,8500,images/don-julio-blanco.jpg
+78,Tusker Lager (6-Pack),Beers & Ciders,6 x 500ml,1500,images/tusker-lager-6pack.jpg
+79,Tusker Lite (6-Pack),Beers & Ciders,6 x 330ml,1450,images/tusker-lite-6pack.jpg
+80,Tusker Cider (6-Pack),Beers & Ciders,6 x 500ml,1650,images/tusker-cider-6pack.jpg
+81,White Cap Lager (6-Pack),Beers & Ciders,6 x 500ml,1550,images/white-cap-lager-6pack.jpg
+82,Guinness Foreign Extra Stout (6-Pack),Beers & Ciders,6 x 500ml,1650,images/guinness-fes-6pack.jpg
+83,Heineken Lager (6-Pack),Beers & Ciders,6 x 330ml,1800,images/heineken-lager-6pack.jpg
+84,Savanna Dry Cider (6-Pack),Beers & Ciders,6 x 330ml,1850,images/savanna-dry-cider-6pack.jpg

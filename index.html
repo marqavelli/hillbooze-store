@@ -1,0 +1,2823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HILLBOOZE Liquor Store — Online Drinks Delivery Near Donholm, Nairobi</title>
+  <meta name="description" content="Order genuine whisky, gin, wine, vodka, rum, cognac, tequila, and cold beers online at HILLBOOZE Liquor Store. 3% online discount & fast delivery near Donholm, Nairobi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fb;
+      --surface-2: #f1f3f6;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --gold: #f59e0b;
+      --gold-dark: #d97706;
+      --gold-soft: #fef3c7;
+      --black: #0f1115;
+      --green: #16a34a;
+      --red: #dc2626;
+      --shadow-sm: 0 1px 3px rgba(15,17,21,.06);
+      --shadow-md: 0 8px 24px rgba(15,17,21,.08);
+      --shadow-lg: 0 18px 40px rgba(15,17,21,.14);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 76px;
+    }
+    button, input, select { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    /* TOP PROMO BAR */
+    .promo-bar {
+      background: var(--black);
+      color: #fff;
+      font-size: 12.5px;
+      padding: 8px 16px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .promo-pill {
+      background: var(--gold);
+      color: var(--black);
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: .4px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .brand-word {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 24px;
+      letter-spacing: 1px;
+      color: var(--black);
+    }
+    .brand-word .oo { color: var(--gold); }
+    .brand-sub {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 3.2px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .nav-search-wrap {
+      flex: 1;
+      max-width: 460px;
+      position: relative;
+    }
+    .nav-search {
+      width: 100%;
+      padding: 10px 38px 10px 40px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: .2s;
+    }
+    .nav-search:focus {
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(245,158,11,.15);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .clear-search {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #e5e7eb;
+      border: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .clear-search.show { display: flex; }
+    .autocomplete {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: none;
+      z-index: 60;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .autocomplete.open { display: block; }
+    .ac-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .ac-item:hover { background: var(--surface); }
+    .ac-thumb {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: .18s;
+    }
+    .icon-btn:hover { background: var(--surface-2); border-color: #d1d5db; }
+    .icon-btn.primary {
+      background: var(--black);
+      color: #fff;
+      border-color: var(--black);
+    }
+    .icon-btn.primary:hover { background: #1f2937; }
+    .badge-count {
+      background: var(--gold);
+      color: var(--black);
+      font-weight: 800;
+      font-size: 11px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* HERO */
+    .hero {
+      max-width: 1280px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fffbeb 58%, #fef3c7 100%);
+      border: 1px solid #fde68a;
+      border-radius: 22px;
+      padding: 36px 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero-script {
+      font-family: 'Caveat', cursive;
+      font-size: 38px;
+      color: var(--gold-dark);
+      line-height: 1;
+      margin-bottom: -4px;
+    }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(32px, 4.5vw, 52px);
+      line-height: 1.05;
+      color: var(--black);
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      color: #374151;
+      font-size: 15px;
+      max-width: 520px;
+      margin-bottom: 22px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: .18s;
+      box-shadow: 0 6px 18px rgba(245,158,11,.28);
+    }
+    .btn-gold:hover { background: var(--gold-dark); color: #fff; }
+    .btn-outline {
+      background: #fff;
+      color: var(--black);
+      border: 1.5px solid var(--border);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: .18s;
+    }
+    .btn-outline:hover { border-color: var(--black); }
+    .hero-trust {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      font-size: 12.5px;
+      color: #4b5563;
+      font-weight: 600;
+    }
+    .hero-showcase {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .hero-mini-card {
+      background: #fff;
+      border: 1px solid rgba(15,17,21,.07);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-mini-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .hero-mini-card img {
+      height: 112px;
+      width: 100%;
+      object-fit: contain;
+      margin-bottom: 8px;
+    }
+    .hero-mini-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--black);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 30px;
+    }
+    .hero-mini-price {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-dark);
+      margin-top: 4px;
+    }
+
+    /* CATALOG CONTROLS */
+    .catalog-wrap {
+      max-width: 1280px;
+      margin: 28px auto 40px;
+      padding: 0 20px;
+    }
+    .cat-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #374151;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: .18s;
+    }
+    .cat-pill:hover { border-color: var(--gold); color: var(--black); }
+    .cat-pill.active {
+      background: var(--black);
+      color: #fff;
+      border-color: var(--black);
+    }
+    .cat-pill .cnt {
+      font-size: 11px;
+      background: rgba(0,0,0,.07);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .cat-pill.active .cnt {
+      background: var(--gold);
+      color: var(--black);
+      font-weight: 800;
+    }
+
+    .filter-bar {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .filter-select {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .results-meta {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* PRODUCT GRID */
+    .product-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+      position: relative;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #d1d5db;
+    }
+    .card-img-box {
+      position: relative;
+      background: var(--surface);
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .card-img-box img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+    .card:hover .card-img-box img { transform: scale(1.04); }
+    .img-shimmer {
+      background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--black);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: .3px;
+    }
+    .card-badge.gold {
+      background: var(--gold);
+      color: var(--black);
+    }
+    .wish-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: .18s;
+      color: #9ca3af;
+    }
+    .wish-btn.active { color: var(--red); border-color: #fecaca; background: #fef2f2; }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--black);
+      margin: 4px 0 4px;
+      cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 40px;
+    }
+    .card-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price-wrap { display: flex; flex-direction: column; }
+    .price-now {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--black);
+    }
+    .price-online {
+      font-size: 10.5px;
+      color: var(--green);
+      font-weight: 600;
+    }
+    .add-btn {
+      background: var(--black);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .18s;
+    }
+    .add-btn:hover { background: var(--gold); color: var(--black); }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--black);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .qty-stepper button {
+      width: 28px;
+      height: 32px;
+      border: none;
+      background: var(--black);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qty-stepper span {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    /* DRAWERS & MODALS */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,17,21,.52);
+      z-index: 80;
+      display: none;
+      backdrop-filter: blur(2px);
+    }
+    .overlay.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 100%;
+      max-width: 430px;
+      background: #fff;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .26s ease;
+      box-shadow: -12px 0 36px rgba(0,0,0,.15);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-head h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+    }
+    .drawer-foot {
+      border-top: 1px solid var(--border);
+      padding: 16px 20px;
+      background: var(--surface);
+    }
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f3f4f6;
+      align-items: center;
+    }
+    .cart-item img {
+      width: 56px;
+      height: 64px;
+      object-fit: contain;
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 4px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+    .summary-row.total {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--black);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+    .form-field {
+      margin-bottom: 10px;
+    }
+    .form-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+    .form-field input, .form-field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      background: #fff;
+    }
+    .btn-wa {
+      width: 100%;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-wa:hover { background: #15803d; }
+
+    /* MODAL */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .qv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      padding: 26px;
+    }
+    .qv-img-box {
+      background: var(--surface);
+      border-radius: 16px;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .qv-img-box img { max-height: 100%; max-width: 100%; object-fit: contain; }
+
+    /* STICKY MOBILE CART BAR */
+    .mobile-cart-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: var(--black);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+    }
+    .mobile-cart-bar.show { display: flex; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 36px 20px 44px;
+      margin-top: 40px;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 28px;
+      font-size: 13.5px;
+      color: #4b5563;
+    }
+    .footer-inner h4 {
+      color: var(--black);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    /* AGE GATE */
+    .age-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,17,21,.72);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .age-modal.open { display: flex; }
+    .age-card {
+      background: #fff;
+      border-radius: 22px;
+      max-width: 420px;
+      width: 100%;
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--black);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+      z-index: 150;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .product-grid { grid-template-columns: repeat(3, 1fr); }
+      .hero-card { grid-template-columns: 1fr; padding: 26px 22px; }
+    }
+    @media (max-width: 720px) {
+      .nav-inner { flex-wrap: wrap; padding: 10px 14px; }
+      .nav-search-wrap { order: 3; max-width: 100%; flex-basis: 100%; }
+      .brand-word { font-size: 20px; }
+      .icon-btn span.lbl { display: none; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .card-img-box { height: 170px; padding: 12px; }
+      .card-body { padding: 10px; }
+      .card-title { font-size: 13px; min-height: 36px; }
+      .price-now { font-size: 14.5px; }
+      .add-btn { padding: 7px 10px; font-size: 12px; }
+      .hero-showcase { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .hero-mini-card img { height: 84px; }
+      .qv-grid { grid-template-columns: 1fr; padding: 18px; }
+      .qv-img-box { height: 220px; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- AGE GATE -->
+<div class="age-modal" id="ageModal">
+  <div class="age-card">
+    <div class="brand-word" style="font-size:28px;">HILLB<span class="oo">OO</span>ZE</div>
+    <div class="brand-sub" style="margin-bottom:18px;">LIQUOR STORE • DONHOLM, NAIROBI</div>
+    <h2 style="font-size:20px;margin-bottom:8px;">Are you 18 or older?</h2>
+    <p style="font-size:13.5px;color:#6b7280;margin-bottom:22px;">Alcohol is strictly not for sale to persons under 18 years. Please confirm your age to enter Hillbooze.co.ke.</p>
+    <div style="display:flex;gap:10px;justify-content:center;">
+      <button class="btn-gold" onclick="confirmAge(true)">Yes, I am 18+</button>
+      <button class="btn-outline" onclick="confirmAge(false)">No, Exit</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOP PROMO BAR -->
+<div class="promo-bar">
+  <span class="promo-pill">3% ONLINE DISCOUNT</span>
+  <span>Fast Delivery Near <strong>Donholm</strong> (Savannah, Greenfields, Fedha, Buruburu, Umoja, Tassia)</span>
+  <span>📞 <a href="tel:0704872806" style="color:#fcd34d;font-weight:700;">0704 872 806</a></span>
+</div>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-inner">
+    <div class="brand" onclick="resetAllFilters()">
+      <div class="brand-word">HILLB<span class="oo">OO</span>ZE</div>
+      <div class="brand-sub">LIQUOR STORE</div>
+    </div>
+
+    <div class="nav-search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" class="nav-search" placeholder="Search Black Label, Jameson, Gilbey's, Tusker..." autocomplete="off" />
+      <button class="clear-search" id="clearSearchBtn" onclick="clearSearch()">✕</button>
+      <div class="autocomplete" id="autocomplete"></div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="openDrawer('wishlistDrawer')" title="Saved Drinks">
+        ❤️ <span class="lbl">Saved</span> <span class="badge-count" id="wishCount">0</span>
+      </button>
+      <button class="icon-btn" onclick="openDrawer('ordersDrawer')" title="My Orders">
+        📦 <span class="lbl">Orders</span>
+      </button>
+      <button class="icon-btn primary" onclick="openDrawer('cartDrawer')">
+        🛒 <span class="lbl">Cart</span> <span class="badge-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-card">
+    <div>
+      <div class="hero-tag">⚡ 3% Automatic Online Discount • Genuine Kenyan Stock</div>
+      <div class="hero-script">Grab A</div>
+      <h1>DRINK.<br/>DELIVERED FAST.</h1>
+      <p>Browse 84+ authentic whiskies, gins, wines, vodkas, rums, cognacs, and cold 6-packs at everyday Nairobi prices. Order online and save <strong>3% instantly</strong> with fast delivery around Donholm.</p>
+      <div class="hero-cta-row">
+        <button class="btn-gold" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Shop All Drinks ↓</button>
+        <a class="btn-outline" href="https://wa.me/254704872806?text=Hi%20HILLBOOZE%2C%20I%20would%20like%20to%20order%20a%20drink." target="_blank">💬 WhatsApp 0704872806</a>
+      </div>
+      <div class="hero-trust">
+        <span>✅ 100% Genuine Seals</span>
+        <span>🚚 Free Donholm Delivery (KES 3,000+)</span>
+        <span>💳 M-Pesa / Cash on Delivery</span>
+      </div>
+    </div>
+
+    <div class="hero-showcase" id="heroShowcase"></div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<main class="catalog-wrap" id="catalog">
+  <div class="cat-strip" id="catStrip"></div>
+
+  <div class="filter-bar">
+    <div class="filter-group">
+      <select id="priceFilter" class="filter-select" onchange="renderCatalog()">
+        <option value="all">All Prices (KES)</option>
+        <option value="under1500">Under KES 1,500</option>
+        <option value="1500-3500">KES 1,500 – 3,500</option>
+        <option value="3500-7000">KES 3,500 – 7,000</option>
+        <option value="over7000">Premium (KES 7,000+)</option>
+      </select>
+      <select id="sizeFilter" class="filter-select" onchange="renderCatalog()">
+        <option value="all">All Sizes</option>
+        <option value="750ml">750ml Bottles</option>
+        <option value="700ml">700ml Bottles</option>
+        <option value="6pack">6-Packs</option>
+      </select>
+      <select id="sortFilter" class="filter-select" onchange="renderCatalog()">
+        <option value="featured">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name-asc">Name: A – Z</option>
+      </select>
+    </div>
+    <div class="results-meta" id="resultsMeta">Showing 84 drinks</div>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="brand-word" style="font-size:22px;">HILLB<span class="oo">OO</span>ZE</div>
+      <div class="brand-sub" style="margin-bottom:10px;">LIQUOR STORE • HILLBOOZE.CO.KE</div>
+      <p>Your trusted neighbourhood liquor store serving Donholm, Savannah, Greenfields, Fedha, Pipeline, Umoja, Buruburu, and Tassia. Drink responsibly. Strictly 18+.</p>
+    </div>
+    <div>
+      <h4>Contact & Delivery</h4>
+      <p>📞 Phone / WhatsApp: <strong>0704 872 806</strong></p>
+      <p>🌐 Website: <strong>Hillbooze.co.ke</strong></p>
+      <p>📍 Delivery Zone: Areas near Donholm, Nairobi</p>
+      <p>🕒 Open Daily: 10:00 AM – 11:30 PM</p>
+    </div>
+    <div>
+      <h4>Store Owner Tools</h4>
+      <p style="margin-bottom:10px;">Drop your own stock photos into the <code>images/</code> folder in your repo using each drink's filename — they override online photos automatically for all visitors.</p>
+      <button class="btn-outline" style="padding:8px 14px;font-size:12.5px;" onclick="openPhotoChecklist()">📸 View Photo Filenames Checklist</button>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE CART BAR -->
+<div class="mobile-cart-bar" id="mobileCartBar" onclick="openDrawer('cartDrawer')">
+  <div>
+    <strong id="mobileCartItems">0 items</strong> • <span style="color:#fcd34d;font-weight:700;" id="mobileCartTotal">KES 0</span>
+  </div>
+  <div style="font-weight:800;font-size:13.5px;">View Cart →</div>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeAllOverlays()"></div>
+
+<!-- CART DRAWER -->
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h2>Your Order Cart</h2>
+    <button class="close-btn" onclick="closeAllOverlays()">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- WISHLIST DRAWER -->
+<aside class="drawer" id="wishlistDrawer">
+  <div class="drawer-head">
+    <h2>Saved Drinks ❤️</h2>
+    <button class="close-btn" onclick="closeAllOverlays()">✕</button>
+  </div>
+  <div class="drawer-body" id="wishlistBody"></div>
+</aside>
+
+<!-- ORDERS DRAWER -->
+<aside class="drawer" id="ordersDrawer">
+  <div class="drawer-head">
+    <h2>My Recent Orders 📦</h2>
+    <button class="close-btn" onclick="closeAllOverlays()">✕</button>
+  </div>
+  <div class="drawer-body" id="ordersBody"></div>
+</aside>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal" id="qvModal">
+  <div class="modal-card" id="qvContent"></div>
+</div>
+
+<!-- PHOTO CHECKLIST MODAL -->
+<div class="modal" id="photoModal">
+  <div class="modal-card" style="padding:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 style="font-family:Montserrat,sans-serif;font-size:18px;">📸 Local <code>images/</code> Folder Checklist</h2>
+      <button class="close-btn" onclick="closeAllOverlays()">✕</button>
+    </div>
+    <p style="font-size:13px;color:#4b5563;margin-bottom:14px;">Save any bottle photo into your <code>images/</code> folder with the exact <code>.jpg</code> filename below (e.g. <code>images/johnnie-walker-black-label.jpg</code>). Upload to GitHub & Render will serve it to every customer automatically.</p>
+    <div id="photoChecklistBody" style="max-height:55vh;overflow-y:auto;border:1px solid var(--border);border-radius:12px;"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const PRODUCTS = [
+  {
+    "id": 1,
+    "slug": "jack-daniels-old-no-7",
+    "name": "Jack Daniel's Old No. 7",
+    "category": "Whisky",
+    "size": "700ml",
+    "abv": "40%",
+    "price": 4200,
+    "featured": true,
+    "badge": "Flyer Pick",
+    "origin": "USA",
+    "desc": "Iconic Tennessee whiskey charcoal mellowed drop by drop for smooth vanilla and oak notes.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Jack_Daniel%27s_Old_No._7.jpg/400px-Jack_Daniel%27s_Old_No._7.jpg",
+    "search": "Jack Daniels Old No 7"
+  },
+  {
+    "id": 2,
+    "slug": "glenfiddich-15-years",
+    "name": "Glenfiddich 15 Years Solera",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 10500,
+    "featured": true,
+    "badge": "Flyer Pick",
+    "origin": "Scotland",
+    "desc": "Rich single malt Scotch aged in sherry, bourbon, and new oak casks using the Solera Vat.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Glenfiddich_15_Year_Old_Solera_Reserve.jpg/400px-Glenfiddich_15_Year_Old_Solera_Reserve.jpg",
+    "search": "Glenfiddich 15"
+  },
+  {
+    "id": 3,
+    "slug": "southern-comfort-original",
+    "name": "Southern Comfort Original",
+    "category": "Liqueurs",
+    "size": "750ml",
+    "abv": "35%",
+    "price": 2900,
+    "featured": true,
+    "badge": "Flyer Pick",
+    "origin": "USA",
+    "desc": "Smooth whiskey-flavored liqueur infused with sweet fruits, spice, and warm caramel.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Southern_Comfort.jpg/400px-Southern_Comfort.jpg",
+    "search": "Southern Comfort Original"
+  },
+  {
+    "id": 4,
+    "slug": "malfy-gin-originale",
+    "name": "Malfy Gin Originale",
+    "category": "Gin",
+    "size": "750ml",
+    "abv": "41%",
+    "price": 4600,
+    "featured": true,
+    "badge": "Flyer Pick",
+    "origin": "Italy",
+    "desc": "Classic Italian dry gin distilled with juniper, coriander, and coastal Amalfi botanicals.",
+    "img": "",
+    "search": "Malfy Gin Originale"
+  },
+  {
+    "id": 5,
+    "slug": "cellar-cask-natural-white",
+    "name": "Cellar Cask Natural Lively White",
+    "category": "Wine",
+    "size": "750ml",
+    "abv": "11.5%",
+    "price": 1350,
+    "featured": true,
+    "badge": "Flyer Pick",
+    "origin": "South Africa",
+    "desc": "Crisp, fruity South African sweet white wine with tropical notes, best served chilled.",
+    "img": "",
+    "search": "Cellar Cask White Wine"
+  },
+  {
+    "id": 6,
+    "slug": "bacardi-carta-blanca",
+    "name": "Bacardi Carta Blanca",
+    "category": "Rum",
+    "size": "750ml",
+    "abv": "37.5%",
+    "price": 2650,
+    "featured": true,
+    "badge": "Flyer Pick",
+    "origin": "Puerto Rico",
+    "desc": "Light, smooth white rum aged in oak barrels and filtered through charcoal for crisp cocktails.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Bacardi_Superior.jpg/400px-Bacardi_Superior.jpg",
+    "search": "Bacardi Carta Blanca"
+  },
+  {
+    "id": 7,
+    "slug": "johnnie-walker-black-label",
+    "name": "Johnnie Walker Black Label 12Y",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 4400,
+    "featured": true,
+    "badge": "Best Seller",
+    "origin": "Scotland",
+    "desc": "Deep, smooth blended Scotch whisky aged at least 12 years with signature smoky richness.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Johnnie_Walker_Black_Label_bottle.jpg/400px-Johnnie_Walker_Black_Label_bottle.jpg",
+    "search": "Johnnie Walker Black Label"
+  },
+  {
+    "id": 8,
+    "slug": "johnnie-walker-red-label",
+    "name": "Johnnie Walker Red Label",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 2450,
+    "featured": false,
+    "badge": "Popular",
+    "origin": "Scotland",
+    "desc": "Vibrant, spicy blended Scotch designed for bold long drinks and ginger ale mixers.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Johnnie_Walker_Red_Label.jpg/400px-Johnnie_Walker_Red_Label.jpg",
+    "search": "Johnnie Walker Red Label"
+  },
+  {
+    "id": 9,
+    "slug": "johnnie-walker-double-black",
+    "name": "Johnnie Walker Double Black",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 5600,
+    "featured": false,
+    "badge": "",
+    "origin": "Scotland",
+    "desc": "Intensely smoky blended Scotch matured in deeply charred oak casks.",
+    "img": "",
+    "search": "Johnnie Walker Double Black"
+  },
+  {
+    "id": 10,
+    "slug": "johnnie-walker-gold-reserve",
+    "name": "Johnnie Walker Gold Label Reserve",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 7800,
+    "featured": false,
+    "badge": "Premium",
+    "origin": "Scotland",
+    "desc": "Luxurious, creamy blend crafted for celebrations with honeyed fruit and soft smoke.",
+    "img": "",
+    "search": "Johnnie Walker Gold Label"
+  },
+  {
+    "id": 11,
+    "slug": "jameson-irish-whiskey",
+    "name": "Jameson Original Irish Whiskey",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 3450,
+    "featured": true,
+    "badge": "Best Seller",
+    "origin": "Ireland",
+    "desc": "Triple-distilled Irish whiskey prized across Nairobi for its smooth, balanced vanilla finish.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Jameson_Irish_Whiskey.jpg/400px-Jameson_Irish_Whiskey.jpg",
+    "search": "Jameson Irish Whiskey"
+  },
+  {
+    "id": 12,
+    "slug": "jameson-black-barrel",
+    "name": "Jameson Black Barrel",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 4950,
+    "featured": false,
+    "badge": "",
+    "origin": "Ireland",
+    "desc": "Double-charred barrel Irish whiskey offering rich butterscotch, toasted wood, and spice.",
+    "img": "",
+    "search": "Jameson Black Barrel"
+  },
+  {
+    "id": 13,
+    "slug": "glenfiddich-12-years",
+    "name": "Glenfiddich 12 Years",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 6800,
+    "featured": false,
+    "badge": "",
+    "origin": "Scotland",
+    "desc": "World's most awarded single malt Scotch with fresh pear and subtle oak notes.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Glenfiddich_12.jpg/400px-Glenfiddich_12.jpg",
+    "search": "Glenfiddich 12"
+  },
+  {
+    "id": 14,
+    "slug": "glenfiddich-18-years",
+    "name": "Glenfiddich 18 Years",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 15500,
+    "featured": false,
+    "badge": "Luxury",
+    "origin": "Scotland",
+    "desc": "Small-batch 18-year single malt with baked apple, cinnamon, and robust oak.",
+    "img": "",
+    "search": "Glenfiddich 18"
+  },
+  {
+    "id": 15,
+    "slug": "the-glenlivet-12-years",
+    "name": "The Glenlivet 12 Years",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 6900,
+    "featured": false,
+    "badge": "",
+    "origin": "Scotland",
+    "desc": "Smooth Speyside single malt featuring bright pineapple, citrus, and creamy vanilla.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Glenlivet_12.jpg/400px-Glenlivet_12.jpg",
+    "search": "The Glenlivet 12"
+  },
+  {
+    "id": 16,
+    "slug": "the-glenlivet-founders-reserve",
+    "name": "The Glenlivet Founder's Reserve",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 5300,
+    "featured": false,
+    "badge": "",
+    "origin": "Scotland",
+    "desc": "Creamy, fruity single malt matured in first-fill American oak casks.",
+    "img": "",
+    "search": "Glenlivet Founders Reserve"
+  },
+  {
+    "id": 17,
+    "slug": "chivas-regal-12-years",
+    "name": "Chivas Regal 12 Years",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 4500,
+    "featured": false,
+    "badge": "",
+    "origin": "Scotland",
+    "desc": "Smooth Speyside blended Scotch bursting with honey, ripe apples, and hazelnut.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Chivas_Regal_12.jpg/400px-Chivas_Regal_12.jpg",
+    "search": "Chivas Regal 12"
+  },
+  {
+    "id": 18,
+    "slug": "ballantines-finest",
+    "name": "Ballantine's Finest",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 2450,
+    "featured": false,
+    "badge": "Value",
+    "origin": "Scotland",
+    "desc": "Soft, sweet, and complex blended Scotch with milk chocolate and red apple notes.",
+    "img": "",
+    "search": "Ballantines Finest"
+  },
+  {
+    "id": 19,
+    "slug": "william-lawsons",
+    "name": "William Lawson's Scotch",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 2150,
+    "featured": false,
+    "badge": "",
+    "origin": "Scotland",
+    "desc": "Bold, fruity, and no-nonsense blended Scotch whisky with toasted cereal and toffee.",
+    "img": "",
+    "search": "William Lawsons"
+  },
+  {
+    "id": 20,
+    "slug": "grants-triple-wood",
+    "name": "Grant's Triple Wood",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 2300,
+    "featured": false,
+    "badge": "",
+    "origin": "Scotland",
+    "desc": "Matured in three different wood casks for a smooth, rich, and mellow taste.",
+    "img": "",
+    "search": "Grants Triple Wood"
+  },
+  {
+    "id": 21,
+    "slug": "famous-grouse",
+    "name": "The Famous Grouse",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 2350,
+    "featured": false,
+    "badge": "",
+    "origin": "Scotland",
+    "desc": "Scotland's favorite blended whisky with dried fruit, soft spice, and balanced oak.",
+    "img": "",
+    "search": "Famous Grouse"
+  },
+  {
+    "id": 22,
+    "slug": "singleton-12-years",
+    "name": "The Singleton of Dufftown 12Y",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 6200,
+    "featured": false,
+    "badge": "Popular",
+    "origin": "Scotland",
+    "desc": "Silky, nutty Speyside single malt with brown sugar, coffee, and baked fruit.",
+    "img": "",
+    "search": "Singleton 12"
+  },
+  {
+    "id": 23,
+    "slug": "black-and-white-whisky",
+    "name": "Black & White Scotch Whisky",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 1750,
+    "featured": false,
+    "badge": "Budget",
+    "origin": "Scotland",
+    "desc": "Light, crisp, and approachable everyday blended Scotch whisky.",
+    "img": "",
+    "search": "Black and White Whisky"
+  },
+  {
+    "id": 24,
+    "slug": "vat-69",
+    "name": "VAT 69 Blended Scotch",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 1850,
+    "featured": false,
+    "badge": "Budget",
+    "origin": "Scotland",
+    "desc": "Smooth classic blend of 40 malt and grain whiskies with gentle caramel sweetness.",
+    "img": "",
+    "search": "VAT 69 Whisky"
+  },
+  {
+    "id": 25,
+    "slug": "jim-beam-white",
+    "name": "Jim Beam Kentucky Bourbon",
+    "category": "Whisky",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 2850,
+    "featured": false,
+    "badge": "",
+    "origin": "USA",
+    "desc": "Aged four years in charred oak barrels for medium-bodied caramel and vanilla flavor.",
+    "img": "",
+    "search": "Jim Beam White"
+  },
+  {
+    "id": 26,
+    "slug": "jack-daniels-honey",
+    "name": "Jack Daniel's Tennessee Honey",
+    "category": "Whisky",
+    "size": "700ml",
+    "abv": "35%",
+    "price": 4350,
+    "featured": false,
+    "badge": "",
+    "origin": "USA",
+    "desc": "Old No. 7 blended with rich honey liqueur for a naturally smooth, sweet finish.",
+    "img": "",
+    "search": "Jack Daniels Honey"
+  },
+  {
+    "id": 27,
+    "slug": "monkey-shoulder",
+    "name": "Monkey Shoulder Blended Malt",
+    "category": "Whisky",
+    "size": "700ml",
+    "abv": "40%",
+    "price": 5600,
+    "featured": false,
+    "badge": "",
+    "origin": "Scotland",
+    "desc": "100% Speyside malt whisky blend with zesty orange, mellow vanilla, and honey.",
+    "img": "",
+    "search": "Monkey Shoulder"
+  },
+  {
+    "id": 28,
+    "slug": "gilbeys-london-dry-gin",
+    "name": "Gilbey's London Dry Gin",
+    "category": "Gin",
+    "size": "750ml",
+    "abv": "37.5%",
+    "price": 1650,
+    "featured": true,
+    "badge": "Kenya Favorite",
+    "origin": "Kenya / UK",
+    "desc": "Kenya's iconic crisp dry gin distilled with juniper, coriander, and citrus peel.",
+    "img": "",
+    "search": "Gilbeys Gin"
+  },
+  {
+    "id": 29,
+    "slug": "gordons-london-dry-gin",
+    "name": "Gordon's London Dry Gin",
+    "category": "Gin",
+    "size": "750ml",
+    "abv": "37.5%",
+    "price": 2350,
+    "featured": false,
+    "badge": "Popular",
+    "origin": "UK",
+    "desc": "Triple-distilled London dry gin crafted for the ultimate crisp gin and tonic.",
+    "img": "",
+    "search": "Gordons London Dry Gin"
+  },
+  {
+    "id": 30,
+    "slug": "gordons-pink-gin",
+    "name": "Gordon's Premium Pink Gin",
+    "category": "Gin",
+    "size": "750ml",
+    "abv": "37.5%",
+    "price": 2550,
+    "featured": false,
+    "badge": "",
+    "origin": "UK",
+    "desc": "Refreshing pink gin infused with natural raspberry, strawberry, and redcurrant.",
+    "img": "",
+    "search": "Gordons Pink Gin"
+  },
+  {
+    "id": 31,
+    "slug": "tanqueray-london-dry",
+    "name": "Tanqueray London Dry Gin",
+    "category": "Gin",
+    "size": "750ml",
+    "abv": "43.1%",
+    "price": 3600,
+    "featured": false,
+    "badge": "Best Seller",
+    "origin": "UK",
+    "desc": "Bold, juniper-forward London dry gin with four classic balanced botanicals.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Tanqueray_bottle.jpg/400px-Tanqueray_bottle.jpg",
+    "search": "Tanqueray London Dry Gin"
+  },
+  {
+    "id": 32,
+    "slug": "tanqueray-no-ten",
+    "name": "Tanqueray No. Ten",
+    "category": "Gin",
+    "size": "750ml",
+    "abv": "47.3%",
+    "price": 5400,
+    "featured": false,
+    "badge": "Premium",
+    "origin": "UK",
+    "desc": "Small-batch gin distilled with fresh whole grapefruits, oranges, limes, and chamomile.",
+    "img": "",
+    "search": "Tanqueray No Ten"
+  },
+  {
+    "id": 33,
+    "slug": "bombay-sapphire",
+    "name": "Bombay Sapphire Gin",
+    "category": "Gin",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 3700,
+    "featured": false,
+    "badge": "",
+    "origin": "UK",
+    "desc": "Vapor-infused gin featuring 10 hand-selected exotic botanicals in its iconic blue bottle.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Bombay_Sapphire_bottle.jpg/400px-Bombay_Sapphire_bottle.jpg",
+    "search": "Bombay Sapphire Gin"
+  },
+  {
+    "id": 34,
+    "slug": "beefeater-london-dry",
+    "name": "Beefeater London Dry Gin",
+    "category": "Gin",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 2950,
+    "featured": false,
+    "badge": "",
+    "origin": "UK",
+    "desc": "Quintessential London gin steeped for 24 hours with Seville orange and lemon peel.",
+    "img": "",
+    "search": "Beefeater London Dry Gin"
+  },
+  {
+    "id": 35,
+    "slug": "beefeater-pink",
+    "name": "Beefeater Pink Strawberry Gin",
+    "category": "Gin",
+    "size": "750ml",
+    "abv": "37.5%",
+    "price": 3100,
+    "featured": false,
+    "badge": "",
+    "origin": "UK",
+    "desc": "Vibrant strawberry-infused London dry gin with a soft, fruity finish.",
+    "img": "",
+    "search": "Beefeater Pink Gin"
+  },
+  {
+    "id": 36,
+    "slug": "hendricks-gin",
+    "name": "Hendrick's Gin",
+    "category": "Gin",
+    "size": "700ml",
+    "abv": "41.4%",
+    "price": 5900,
+    "featured": false,
+    "badge": "Premium",
+    "origin": "Scotland",
+    "desc": "Unusually smooth Scottish gin infused with Bulgarian rose petals and crisp cucumber.",
+    "img": "",
+    "search": "Hendricks Gin"
+  },
+  {
+    "id": 37,
+    "slug": "chrome-gin",
+    "name": "Chrome Dry Gin",
+    "category": "Gin",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 850,
+    "featured": false,
+    "badge": "Value",
+    "origin": "Kenya",
+    "desc": "Clean, juniper-led Kenyan gin made for effortless mixing with tonic or soda.",
+    "img": "",
+    "search": "Chrome Gin"
+  },
+  {
+    "id": 38,
+    "slug": "best-london-dry-gin",
+    "name": "Best London Dry Gin",
+    "category": "Gin",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 1050,
+    "featured": false,
+    "badge": "Budget",
+    "origin": "Kenya",
+    "desc": "Smooth, budget-friendly dry gin with fresh pine and citrus botanicals.",
+    "img": "",
+    "search": "Best London Dry Gin"
+  },
+  {
+    "id": 39,
+    "slug": "ko-kenyan-originals-gin",
+    "name": "KO (Kenyan Originals) Classic Gin",
+    "category": "Gin",
+    "size": "750ml",
+    "abv": "43%",
+    "price": 3600,
+    "featured": false,
+    "badge": "Craft KE",
+    "origin": "Kenya",
+    "desc": "Small-batch Kenyan craft gin infused with local hibiscus, lime, and wild botanicals.",
+    "img": "",
+    "search": "Kenyan Originals Gin"
+  },
+  {
+    "id": 40,
+    "slug": "smirnoff-red-vodka",
+    "name": "Smirnoff No. 21 Red Vodka",
+    "category": "Vodka",
+    "size": "750ml",
+    "abv": "37.5%",
+    "price": 1750,
+    "featured": true,
+    "badge": "Best Seller",
+    "origin": "Global / KE",
+    "desc": "Triple-distilled and ten-times filtered for pure, ultra-clean mixability.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Smirnoff_Red_Label_bottle.jpg/400px-Smirnoff_Red_Label_bottle.jpg",
+    "search": "Smirnoff Red Vodka"
+  },
+  {
+    "id": 41,
+    "slug": "absolut-blue-vodka",
+    "name": "Absolut Blue Vodka",
+    "category": "Vodka",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 2750,
+    "featured": false,
+    "badge": "Popular",
+    "origin": "Sweden",
+    "desc": "Full-bodied Swedish vodka made exclusively from winter wheat with zero added sugar.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Absolut_Vodka_bottle.jpg/400px-Absolut_Vodka_bottle.jpg",
+    "search": "Absolut Vodka"
+  },
+  {
+    "id": 42,
+    "slug": "ciroc-snap-frost",
+    "name": "C\u00eeroc Ultra-Premium Vodka",
+    "category": "Vodka",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 5600,
+    "featured": false,
+    "badge": "Luxury",
+    "origin": "France",
+    "desc": "Five-times distilled from fine French grapes for a remarkably crisp, citrus-smooth finish.",
+    "img": "",
+    "search": "Ciroc Vodka"
+  },
+  {
+    "id": 43,
+    "slug": "grey-goose-vodka",
+    "name": "Grey Goose Vodka",
+    "category": "Vodka",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 5900,
+    "featured": false,
+    "badge": "Luxury",
+    "origin": "France",
+    "desc": "Crafted in France from single-origin Picardie wheat and Gensac spring water.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Grey_Goose_Vodka_bottle.jpg/400px-Grey_Goose_Vodka_bottle.jpg",
+    "search": "Grey Goose Vodka"
+  },
+  {
+    "id": 44,
+    "slug": "chrome-vodka",
+    "name": "Chrome Vodka",
+    "category": "Vodka",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 800,
+    "featured": false,
+    "badge": "Kenya Favorite",
+    "origin": "Kenya",
+    "desc": "Popular Kenyan spirit known for its crisp, smooth taste and unbeatable value.",
+    "img": "",
+    "search": "Chrome Vodka"
+  },
+  {
+    "id": 45,
+    "slug": "kibao-vodka",
+    "name": "Kibao Vodka",
+    "category": "Vodka",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 850,
+    "featured": false,
+    "badge": "Value",
+    "origin": "Kenya",
+    "desc": "Triple-distilled local Kenyan vodka ideal for cocktails and chilled shots.",
+    "img": "",
+    "search": "Kibao Vodka"
+  },
+  {
+    "id": 46,
+    "slug": "flirt-vodka",
+    "name": "Flirt Vodka Original",
+    "category": "Vodka",
+    "size": "750ml",
+    "abv": "37.5%",
+    "price": 1500,
+    "featured": false,
+    "badge": "",
+    "origin": "Bulgaria",
+    "desc": "Silver-filtered smooth vodka with a clean, neutral finish.",
+    "img": "",
+    "search": "Flirt Vodka"
+  },
+  {
+    "id": 47,
+    "slug": "skyy-vodka",
+    "name": "SKYY Vodka",
+    "category": "Vodka",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 2350,
+    "featured": false,
+    "badge": "",
+    "origin": "USA",
+    "desc": "Quadruple-distilled American vodka filtered through California limestone.",
+    "img": "",
+    "search": "SKYY Vodka"
+  },
+  {
+    "id": 48,
+    "slug": "kenya-cane-smooth",
+    "name": "Kenya Cane Smooth (KC)",
+    "category": "Rum",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 900,
+    "featured": true,
+    "badge": "Kenya Icon",
+    "origin": "Kenya",
+    "desc": "Kenya's beloved sugarcane spirit \u2014 smooth, crisp, and unmatched with lime and tonic.",
+    "img": "",
+    "search": "Kenya Cane"
+  },
+  {
+    "id": 49,
+    "slug": "kenya-cane-pineapple",
+    "name": "Kenya Cane Pineapple Fusion",
+    "category": "Rum",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 950,
+    "featured": false,
+    "badge": "Popular",
+    "origin": "Kenya",
+    "desc": "Classic Kenya Cane infused with bright, juicy tropical pineapple flavor.",
+    "img": "",
+    "search": "Kenya Cane Pineapple"
+  },
+  {
+    "id": 50,
+    "slug": "captain-morgan-spiced-gold",
+    "name": "Captain Morgan Original Spiced Gold",
+    "category": "Rum",
+    "size": "750ml",
+    "abv": "35%",
+    "price": 2450,
+    "featured": false,
+    "badge": "Best Seller",
+    "origin": "Caribbean",
+    "desc": "Smooth Caribbean rum blended with warm vanilla, caramel, and secret spices.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Captain_Morgan_Original_Spiced_Rum.jpg/400px-Captain_Morgan_Original_Spiced_Rum.jpg",
+    "search": "Captain Morgan Spiced Gold"
+  },
+  {
+    "id": 51,
+    "slug": "captain-morgan-dark-rum",
+    "name": "Captain Morgan Dark Rum",
+    "category": "Rum",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 2600,
+    "featured": false,
+    "badge": "",
+    "origin": "Caribbean",
+    "desc": "Rich, smoky dark rum aged in charred oak barrels with deep molasses notes.",
+    "img": "",
+    "search": "Captain Morgan Dark Rum"
+  },
+  {
+    "id": 52,
+    "slug": "malibu-coconut-rum",
+    "name": "Malibu Caribbean Coconut Rum",
+    "category": "Rum",
+    "size": "750ml",
+    "abv": "21%",
+    "price": 2400,
+    "featured": false,
+    "badge": "",
+    "origin": "Barbados",
+    "desc": "Light Caribbean rum infused with sweet, sun-kissed coconut \u2014 perfect with pineapple juice.",
+    "img": "",
+    "search": "Malibu Coconut Rum"
+  },
+  {
+    "id": 53,
+    "slug": "myerss-original-dark-rum",
+    "name": "Myers's Original Dark Rum",
+    "category": "Rum",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 3200,
+    "featured": false,
+    "badge": "",
+    "origin": "Jamaica",
+    "desc": "Full-bodied Jamaican dark rum crafted from pure sugarcane molasses.",
+    "img": "",
+    "search": "Myerss Dark Rum"
+  },
+  {
+    "id": 54,
+    "slug": "konyagi-spirit",
+    "name": "Konyagi Spirit",
+    "category": "Rum",
+    "size": "750ml",
+    "abv": "35%",
+    "price": 1250,
+    "featured": false,
+    "badge": "East Africa",
+    "origin": "Tanzania",
+    "desc": "East Africa's famous smooth sugarcane spirit with subtle citrus and floral notes.",
+    "img": "",
+    "search": "Konyagi"
+  },
+  {
+    "id": 55,
+    "slug": "four-cousins-sweet-red",
+    "name": "Four Cousins Natural Sweet Red",
+    "category": "Wine",
+    "size": "750ml",
+    "abv": "8.5%",
+    "price": 1350,
+    "featured": true,
+    "badge": "Best Seller",
+    "origin": "South Africa",
+    "desc": "Kenya's #1 sweet red wine bursting with juicy ripe berries and gentle sweetness.",
+    "img": "",
+    "search": "Four Cousins Sweet Red"
+  },
+  {
+    "id": 56,
+    "slug": "four-cousins-sweet-white",
+    "name": "Four Cousins Natural Sweet White",
+    "category": "Wine",
+    "size": "750ml",
+    "abv": "8.5%",
+    "price": 1350,
+    "featured": false,
+    "badge": "",
+    "origin": "South Africa",
+    "desc": "Fragrant sweet white wine with apricot, peach, and tropical fruit aromas.",
+    "img": "",
+    "search": "Four Cousins Sweet White"
+  },
+  {
+    "id": 57,
+    "slug": "four-cousins-sweet-rose",
+    "name": "Four Cousins Natural Sweet Ros\u00e9",
+    "category": "Wine",
+    "size": "750ml",
+    "abv": "8.5%",
+    "price": 1350,
+    "featured": false,
+    "badge": "",
+    "origin": "South Africa",
+    "desc": "Refreshing pink ros\u00e9 with soft strawberry and floral notes.",
+    "img": "",
+    "search": "Four Cousins Sweet Rose"
+  },
+  {
+    "id": 58,
+    "slug": "robertson-winery-sweet-red",
+    "name": "Robertson Winery Natural Sweet Red",
+    "category": "Wine",
+    "size": "750ml",
+    "abv": "7.5%",
+    "price": 1450,
+    "featured": false,
+    "badge": "Popular",
+    "origin": "South Africa",
+    "desc": "Velvety, fruity low-alcohol sweet red wine loved for casual dinners and gifting.",
+    "img": "",
+    "search": "Robertson Winery Sweet Red"
+  },
+  {
+    "id": 59,
+    "slug": "drostdy-hof-claret-select",
+    "name": "Drostdy-Hof Claret Select",
+    "category": "Wine",
+    "size": "750ml",
+    "abv": "13.5%",
+    "price": 1400,
+    "featured": false,
+    "badge": "",
+    "origin": "South Africa",
+    "desc": "Smooth, medium-bodied dry red blend with plum, cherry, and soft oak tannins.",
+    "img": "",
+    "search": "Drostdy Hof Claret"
+  },
+  {
+    "id": 60,
+    "slug": "frontera-cabernet-sauvignon",
+    "name": "Concha y Toro Frontera Cabernet",
+    "category": "Wine",
+    "size": "750ml",
+    "abv": "13%",
+    "price": 1500,
+    "featured": false,
+    "badge": "",
+    "origin": "Chile",
+    "desc": "Classic Chilean dry Cabernet Sauvignon with blackcurrant, chocolate, and gentle spice.",
+    "img": "",
+    "search": "Frontera Cabernet Sauvignon"
+  },
+  {
+    "id": 61,
+    "slug": "nederburg-baronne",
+    "name": "Nederburg Baronne Red",
+    "category": "Wine",
+    "size": "750ml",
+    "abv": "14%",
+    "price": 1850,
+    "featured": false,
+    "badge": "",
+    "origin": "South Africa",
+    "desc": "Rich Cabernet-Shiraz blend offering ripe dark fruit, cedar, and a lingering dry finish.",
+    "img": "",
+    "search": "Nederburg Baronne"
+  },
+  {
+    "id": 62,
+    "slug": "4th-street-sweet-red",
+    "name": "4th Street Natural Sweet Red",
+    "category": "Wine",
+    "size": "750ml",
+    "abv": "8%",
+    "price": 1200,
+    "featured": false,
+    "badge": "Value",
+    "origin": "South Africa",
+    "desc": "Vibrant, easy-drinking sweet red wine packed with fresh red berry flavor.",
+    "img": "",
+    "search": "4th Street Sweet Red"
+  },
+  {
+    "id": 63,
+    "slug": "cellar-cask-johannisberger-red",
+    "name": "Cellar Cask Johannisberger Red",
+    "category": "Wine",
+    "size": "750ml",
+    "abv": "12%",
+    "price": 1350,
+    "featured": false,
+    "badge": "",
+    "origin": "South Africa",
+    "desc": "Rich, lively sweet red wine from the trusted Cellar Cask range.",
+    "img": "",
+    "search": "Cellar Cask Red Wine"
+  },
+  {
+    "id": 64,
+    "slug": "belaire-luxe-rose",
+    "name": "Luc Belaire Rare Ros\u00e9",
+    "category": "Wine",
+    "size": "750ml",
+    "abv": "12.5%",
+    "price": 5200,
+    "featured": false,
+    "badge": "Celebration",
+    "origin": "France",
+    "desc": "Glamorous French sparkling ros\u00e9 bursting with strawberry and blackberry notes.",
+    "img": "",
+    "search": "Luc Belaire Rose"
+  },
+  {
+    "id": 65,
+    "slug": "moet-chandon-imperial",
+    "name": "Mo\u00ebt & Chandon Brut Imp\u00e9rial",
+    "category": "Wine",
+    "size": "750ml",
+    "abv": "12%",
+    "price": 9800,
+    "featured": false,
+    "badge": "Luxury",
+    "origin": "France",
+    "desc": "World-famous French Champagne with crisp green apple, citrus, and fine brioche bubbles.",
+    "img": "",
+    "search": "Moet Chandon Imperial"
+  },
+  {
+    "id": 66,
+    "slug": "hennessy-vs",
+    "name": "Hennessy Very Special (VS)",
+    "category": "Cognac & Brandy",
+    "size": "700ml",
+    "abv": "40%",
+    "price": 6800,
+    "featured": true,
+    "badge": "Best Seller",
+    "origin": "France",
+    "desc": "Bold, fragrant French Cognac aged in new oak barrels with toasted almond and apple.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Hennessy_VS_bottle.jpg/400px-Hennessy_VS_bottle.jpg",
+    "search": "Hennessy VS"
+  },
+  {
+    "id": 67,
+    "slug": "hennessy-vsop",
+    "name": "Hennessy V.S.O.P Privil\u00e8ge",
+    "category": "Cognac & Brandy",
+    "size": "700ml",
+    "abv": "40%",
+    "price": 10800,
+    "featured": false,
+    "badge": "Luxury",
+    "origin": "France",
+    "desc": "Harmonious, silky Cognac with honeyed fruit, clove, and smooth spiced oak.",
+    "img": "",
+    "search": "Hennessy VSOP"
+  },
+  {
+    "id": 68,
+    "slug": "martell-vs",
+    "name": "Martell VS Single Distillery",
+    "category": "Cognac & Brandy",
+    "size": "700ml",
+    "abv": "40%",
+    "price": 6200,
+    "featured": false,
+    "badge": "",
+    "origin": "France",
+    "desc": "Fruity, wood-spiced Cognac distilled exclusively from clear wines for extra smoothness.",
+    "img": "",
+    "search": "Martell VS"
+  },
+  {
+    "id": 69,
+    "slug": "viceroy-5-years-brandy",
+    "name": "Viceroy 5 Years Brandy",
+    "category": "Cognac & Brandy",
+    "size": "750ml",
+    "abv": "43%",
+    "price": 1950,
+    "featured": false,
+    "badge": "Kenya Favorite",
+    "origin": "South Africa",
+    "desc": "Smooth pot-still brandy matured five years in French oak \u2014 a Kenyan classic.",
+    "img": "",
+    "search": "Viceroy Brandy"
+  },
+  {
+    "id": 70,
+    "slug": "richot-brandy",
+    "name": "Richot Brandy",
+    "category": "Cognac & Brandy",
+    "size": "750ml",
+    "abv": "40%",
+    "price": 1650,
+    "featured": false,
+    "badge": "Popular",
+    "origin": "Kenya / SA",
+    "desc": "Warm, rich oak-aged brandy with dried fruit and smooth caramel notes.",
+    "img": "",
+    "search": "Richot Brandy"
+  },
+  {
+    "id": 71,
+    "slug": "amarula-cream",
+    "name": "Amarula Cream Liqueur",
+    "category": "Liqueurs",
+    "size": "750ml",
+    "abv": "17%",
+    "price": 2650,
+    "featured": true,
+    "badge": "Africa Favorite",
+    "origin": "South Africa",
+    "desc": "Velvety cream liqueur crafted from hand-harvested African Marula fruit.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Amarula_Cream_bottle.jpg/400px-Amarula_Cream_bottle.jpg",
+    "search": "Amarula Cream"
+  },
+  {
+    "id": 72,
+    "slug": "baileys-original-irish-cream",
+    "name": "Baileys Original Irish Cream",
+    "category": "Liqueurs",
+    "size": "750ml",
+    "abv": "17%",
+    "price": 3200,
+    "featured": false,
+    "badge": "Best Seller",
+    "origin": "Ireland",
+    "desc": "Indulgent blend of rich Irish dairy cream, triple-distilled whiskey, and cocoa.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Baileys_Original_Irish_Cream.jpg/400px-Baileys_Original_Irish_Cream.jpg",
+    "search": "Baileys Original Irish Cream"
+  },
+  {
+    "id": 73,
+    "slug": "jagermeister",
+    "name": "J\u00e4germeister Herbal Liqueur",
+    "category": "Liqueurs",
+    "size": "700ml",
+    "abv": "35%",
+    "price": 3300,
+    "featured": false,
+    "badge": "Party Pick",
+    "origin": "Germany",
+    "desc": "Iconic German digestif crafted from 56 herbs, roots, and spices \u2014 serve ice cold.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/J%C3%A4germeister_bottle.jpg/400px-J%C3%A4germeister_bottle.jpg",
+    "search": "Jagermeister"
+  },
+  {
+    "id": 74,
+    "slug": "jose-cuervo-especial-gold",
+    "name": "Jose Cuervo Especial Gold Tequila",
+    "category": "Tequila",
+    "size": "750ml",
+    "abv": "38%",
+    "price": 3100,
+    "featured": false,
+    "badge": "Best Seller",
+    "origin": "Mexico",
+    "desc": "World's #1 gold tequila with sweet agave, subtle oak, and crisp finish for shots or margaritas.",
+    "img": "",
+    "search": "Jose Cuervo Gold Tequila"
+  },
+  {
+    "id": 75,
+    "slug": "jose-cuervo-silver",
+    "name": "Jose Cuervo Especial Silver",
+    "category": "Tequila",
+    "size": "750ml",
+    "abv": "38%",
+    "price": 3000,
+    "featured": false,
+    "badge": "",
+    "origin": "Mexico",
+    "desc": "Clean, crisp silver tequila with fresh blue agave and light citrus notes.",
+    "img": "",
+    "search": "Jose Cuervo Silver"
+  },
+  {
+    "id": 76,
+    "slug": "olmeca-altos-plata",
+    "name": "Olmeca Altos Plata Tequila",
+    "category": "Tequila",
+    "size": "750ml",
+    "abv": "38%",
+    "price": 3950,
+    "featured": false,
+    "badge": "",
+    "origin": "Mexico",
+    "desc": "100% Highland blue agave tequila crafted in small copper stills.",
+    "img": "",
+    "search": "Olmeca Tequila"
+  },
+  {
+    "id": 77,
+    "slug": "don-julio-blanco",
+    "name": "Don Julio Blanco Tequila",
+    "category": "Tequila",
+    "size": "750ml",
+    "abv": "38%",
+    "price": 8500,
+    "featured": false,
+    "badge": "Luxury",
+    "origin": "Mexico",
+    "desc": "Crisp agave flavor with hints of citrus \u2014 the gold standard of luxury tequila.",
+    "img": "",
+    "search": "Don Julio Blanco"
+  },
+  {
+    "id": 78,
+    "slug": "tusker-lager-6pack",
+    "name": "Tusker Lager (6-Pack)",
+    "category": "Beers & Ciders",
+    "size": "6 x 500ml",
+    "abv": "4.2%",
+    "price": 1500,
+    "featured": true,
+    "badge": "Kenya Icon",
+    "origin": "Kenya",
+    "desc": "Kenya's iconic crisp, refreshing golden lager brewed from East African barley.",
+    "img": "",
+    "search": "Tusker Lager"
+  },
+  {
+    "id": 79,
+    "slug": "tusker-lite-6pack",
+    "name": "Tusker Lite (6-Pack)",
+    "category": "Beers & Ciders",
+    "size": "6 x 330ml",
+    "abv": "4.0%",
+    "price": 1450,
+    "featured": false,
+    "badge": "Popular",
+    "origin": "Kenya",
+    "desc": "Naturally brewed low-carb golden lager with a crisp, light finish.",
+    "img": "",
+    "search": "Tusker Lite"
+  },
+  {
+    "id": 80,
+    "slug": "tusker-cider-6pack",
+    "name": "Tusker Cider (6-Pack)",
+    "category": "Beers & Ciders",
+    "size": "6 x 500ml",
+    "abv": "4.5%",
+    "price": 1650,
+    "featured": false,
+    "badge": "",
+    "origin": "Kenya",
+    "desc": "Crisp, lightly sparkling apple cider crafted for refreshing chilled sipping.",
+    "img": "",
+    "search": "Tusker Cider"
+  },
+  {
+    "id": 81,
+    "slug": "white-cap-lager-6pack",
+    "name": "White Cap Lager (6-Pack)",
+    "category": "Beers & Ciders",
+    "size": "6 x 500ml",
+    "abv": "4.2%",
+    "price": 1550,
+    "featured": false,
+    "badge": "",
+    "origin": "Kenya",
+    "desc": "Smooth, crisp Kenyan lager inspired by the snow-capped peak of Mount Kenya.",
+    "img": "",
+    "search": "White Cap Lager"
+  },
+  {
+    "id": 82,
+    "slug": "guinness-fes-6pack",
+    "name": "Guinness Foreign Extra Stout (6-Pack)",
+    "category": "Beers & Ciders",
+    "size": "6 x 500ml",
+    "abv": "6.5%",
+    "price": 1650,
+    "featured": false,
+    "badge": "Best Seller",
+    "origin": "Kenya / Ireland",
+    "desc": "Rich, full-bodied dark stout with roasted barley and bittersweet caramel notes.",
+    "img": "",
+    "search": "Guinness Foreign Extra Stout"
+  },
+  {
+    "id": 83,
+    "slug": "heineken-lager-6pack",
+    "name": "Heineken Lager (6-Pack)",
+    "category": "Beers & Ciders",
+    "size": "6 x 330ml",
+    "abv": "5.0%",
+    "price": 1800,
+    "featured": false,
+    "badge": "",
+    "origin": "Netherlands",
+    "desc": "World-renowned crisp, balanced pilsner brewed with 100% pure malt.",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Heineken_bottle.jpg/400px-Heineken_bottle.jpg",
+    "search": "Heineken Lager"
+  },
+  {
+    "id": 84,
+    "slug": "savanna-dry-cider-6pack",
+    "name": "Savanna Dry Cider (6-Pack)",
+    "category": "Beers & Ciders",
+    "size": "6 x 330ml",
+    "abv": "5.5%",
+    "price": 1850,
+    "featured": false,
+    "badge": "Popular",
+    "origin": "South Africa",
+    "desc": "Crisp, refreshing premium dry apple cider \u2014 best served ice cold with a lemon wedge.",
+    "img": "",
+    "search": "Savanna Dry Cider"
+  }
+];
+
+  const DELIVERY_ZONES = [
+    { name: "Donholm (Phase 5 / 8 / Old)", fee: 100, freeOver: 3000 },
+    { name: "Savannah / Greenfields", fee: 150, freeOver: 3500 },
+    { name: "Fedha / Tassia / Nyayo", fee: 200, freeOver: 4000 },
+    { name: "Buruburu / Umoja / Greenspan", fee: 200, freeOver: 4000 },
+    { name: "Pipeline / Embakasi", fee: 250, freeOver: 5000 },
+    { name: "Store Pickup (Donholm)", fee: 0, freeOver: 0 }
+  ];
+
+  // Category-matched real fallback photos (never a broken icon)
+  const CATEGORY_FALLBACK = {
+    "Whisky": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Johnnie_Walker_Black_Label_bottle.jpg/400px-Johnnie_Walker_Black_Label_bottle.jpg",
+    "Gin": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Tanqueray_bottle.jpg/400px-Tanqueray_bottle.jpg",
+    "Vodka": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Absolut_Vodka_bottle.jpg/400px-Absolut_Vodka_bottle.jpg",
+    "Rum": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Bacardi_Superior.jpg/400px-Bacardi_Superior.jpg",
+    "Wine": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Wine_bottle_and_glass.jpg/400px-Wine_bottle_and_glass.jpg",
+    "Cognac & Brandy": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Hennessy_VS_bottle.jpg/400px-Hennessy_VS_bottle.jpg",
+    "Liqueurs": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Baileys_Original_Irish_Cream.jpg/400px-Baileys_Original_Irish_Cream.jpg",
+    "Tequila": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Southern_Comfort.jpg/400px-Southern_Comfort.jpg",
+    "Beers & Ciders": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Heineken_bottle.jpg/400px-Heineken_bottle.jpg"
+  };
+
+  // State
+  let activeCategory = "All";
+  let cart = JSON.parse(localStorage.getItem("hb_cart") || "{}");
+  let wishlist = JSON.parse(localStorage.getItem("hb_wish") || "[]");
+  let orders = JSON.parse(localStorage.getItem("hb_orders") || "[]");
+  let resolvedPhotos = JSON.parse(localStorage.getItem("hb_resolved_photos_v3") || "{}");
+  let deliveryZoneIdx = 0;
+
+  const kes = (n) => "KES " + Number(n).toLocaleString("en-KE");
+
+  // SMART PHOTO LOADER:
+  // 1) First tries local images/<slug>.jpg (your uploaded stock photos on Render!)
+  // 2) If not found in images/, tries verified Wikimedia URL or cached Open Food Facts real bottle photo
+  // 3) If still missing, fetches real bottle photo live from Open Food Facts API and caches it
+  // 4) Final safety net: category-matched real bottle photo
+  function getFallbackSrc(p) {
+    return p.img || resolvedPhotos[p.slug] || CATEGORY_FALLBACK[p.category] || CATEGORY_FALLBACK["Whisky"];
+  }
+
+  function handleImgError(imgEl, productId) {
+    const p = PRODUCTS.find(x => x.id === productId);
+    if (!p) return;
+    const step = Number(imgEl.dataset.step || "0");
+    if (step === 0) {
+      // Local .jpg not present -> try .png
+      imgEl.dataset.step = "1";
+      imgEl.src = `images/${p.slug}.png`;
+    } else if (step === 1) {
+      // Local .png not present -> try verified Wikimedia or cached live photo
+      imgEl.dataset.step = "2";
+      if (p.img) {
+        imgEl.src = p.img;
+      } else if (resolvedPhotos[p.slug]) {
+        imgEl.src = resolvedPhotos[p.slug];
+      } else {
+        imgEl.src = CATEGORY_FALLBACK[p.category];
+        fetchRealPhoto(p, imgEl);
+      }
+    } else if (step === 2) {
+      imgEl.dataset.step = "3";
+      imgEl.src = CATEGORY_FALLBACK[p.category];
+    }
+  }
+
+  const inflight = {};
+  async function fetchRealPhoto(p, imgEl) {
+    if (inflight[p.slug]) return;
+    inflight[p.slug] = true;
+    try {
+      const q = encodeURIComponent(p.search || p.name);
+      const res = await fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${q}&search_simple=1&action=process&json=1&page_size=5`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const match = (data.products || []).find(item => item.image_front_url || item.image_url);
+      if (match) {
+        const url = match.image_front_url || match.image_url;
+        resolvedPhotos[p.slug] = url;
+        localStorage.setItem("hb_resolved_photos_v3", JSON.stringify(resolvedPhotos));
+        document.querySelectorAll(`img[data-pid="${p.id}"]`).forEach(el => {
+          if (Number(el.dataset.step || "0") >= 2) el.src = url;
+        });
+      }
+    } catch (e) {}
+  }
+
+  // AGE GATE
+  if (!localStorage.getItem("hb_age_ok")) {
+    document.getElementById("ageModal").classList.add("open");
+  }
+  function confirmAge(ok) {
+    if (ok) {
+      localStorage.setItem("hb_age_ok", "1");
+      document.getElementById("ageModal").classList.remove("open");
+    } else {
+      window.location.href = "https://www.google.com";
+    }
+  }
+
+  // HERO SHOWCASE (6 Flyer Picks)
+  function renderHeroShowcase() {
+    const picks = PRODUCTS.slice(0, 6);
+    document.getElementById("heroShowcase").innerHTML = picks.map(p => `
+      <div class="hero-mini-card" onclick="openQuickView(${p.id})">
+        <img src="images/${p.slug}.jpg" data-pid="${p.id}" data-step="0" onerror="handleImgError(this, ${p.id})" alt="${p.name}" loading="lazy" />
+        <div class="hero-mini-name">${p.name}</div>
+        <div class="hero-mini-price">${kes(p.price)}</div>
+      </div>
+    `).join("");
+  }
+
+  // CATEGORIES
+  function renderCategories() {
+    const cats = ["All", ...new Set(PRODUCTS.map(p => p.category))];
+    document.getElementById("catStrip").innerHTML = cats.map(c => {
+      const count = c === "All" ? PRODUCTS.length : PRODUCTS.filter(p => p.category === c).length;
+      return `<button class="cat-pill ${activeCategory === c ? 'active' : ''}" onclick="setCategory('${c}')">${c} <span class="cnt">${count}</span></button>`;
+    }).join("");
+  }
+  function setCategory(c) {
+    activeCategory = c;
+    renderCategories();
+    renderCatalog();
+  }
+
+  // CATALOG RENDER
+  function getFilteredProducts() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const priceF = document.getElementById("priceFilter").value;
+    const sizeF = document.getElementById("sizeFilter").value;
+    const sortF = document.getElementById("sortFilter").value;
+
+    let list = PRODUCTS.filter(p => {
+      if (activeCategory !== "All" && p.category !== activeCategory) return false;
+      if (q && !(p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.origin.toLowerCase().includes(q))) return false;
+      if (priceF === "under1500" && p.price >= 1500) return false;
+      if (priceF === "1500-3500" && (p.price < 1500 || p.price > 3500)) return false;
+      if (priceF === "3500-7000" && (p.price < 3500 || p.price > 7000)) return false;
+      if (priceF === "over7000" && p.price <= 7000) return false;
+      if (sizeF === "750ml" && !p.size.includes("750ml")) return false;
+      if (sizeF === "700ml" && !p.size.includes("700ml")) return false;
+      if (sizeF === "6pack" && !p.size.includes("6 x")) return false;
+      return true;
+    });
+
+    if (sortF === "featured") list.sort((a,b) => (b.featured?1:0) - (a.featured?1:0));
+    if (sortF === "price-asc") list.sort((a,b) => a.price - b.price);
+    if (sortF === "price-desc") list.sort((a,b) => b.price - a.price);
+    if (sortF === "name-asc") list.sort((a,b) => a.name.localeCompare(b.name));
+    return list;
+  }
+
+  function renderCatalog() {
+    const list = getFilteredProducts();
+    document.getElementById("resultsMeta").textContent = `Showing ${list.length} of ${PRODUCTS.length} drinks`;
+    const grid = document.getElementById("productGrid");
+    if (!list.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 16px;background:var(--surface);border-radius:16px;">
+        <div style="font-size:34px;margin-bottom:8px;">🥃</div>
+        <h3>No matching drinks found</h3>
+        <p style="color:var(--muted);font-size:13.5px;margin:6px 0 16px;">Try clearing your search or selecting another category.</p>
+        <button class="btn-gold" onclick="resetAllFilters()">Reset Filters</button>
+      </div>`;
+      return;
+    }
+    grid.innerHTML = list.map(p => {
+      const qty = cart[p.id] || 0;
+      const wished = wishlist.includes(p.id);
+      const discounted = Math.round(p.price * 0.97);
+      return `
+        <article class="card">
+          <div class="card-img-box" onclick="openQuickView(${p.id})">
+            ${p.badge ? `<span class="card-badge ${p.badge==='Flyer Pick'?'gold':''}">${p.badge}</span>` : ''}
+            <button class="wish-btn ${wished?'active':''}" onclick="event.stopPropagation();toggleWish(${p.id})" title="Save drink">${wished?'♥':'♡'}</button>
+            <img src="images/${p.slug}.jpg" data-pid="${p.id}" data-step="0" onerror="handleImgError(this, ${p.id})" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${p.category}</div>
+            <h3 class="card-title" onclick="openQuickView(${p.id})">${p.name}</h3>
+            <div class="card-meta">${p.size} • ${p.abv} ABV • ${p.origin}</div>
+            <div class="card-footer">
+              <div class="price-wrap">
+                <span class="price-now">${kes(p.price)}</span>
+                <span class="price-online">${kes(discounted)} online (-3%)</span>
+              </div>
+              ${qty > 0 ? `
+                <div class="qty-stepper">
+                  <button onclick="updateQty(${p.id}, -1)">−</button>
+                  <span>${qty}</span>
+                  <button onclick="updateQty(${p.id}, 1)">+</button>
+                </div>
+              ` : `<button class="add-btn" onclick="updateQty(${p.id}, 1)">+ Add</button>`}
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  // SEARCH & AUTOCOMPLETE
+  const searchInput = document.getElementById("searchInput");
+  const acBox = document.getElementById("autocomplete");
+  const clearBtn = document.getElementById("clearSearchBtn");
+
+  searchInput.addEventListener("input", () => {
+    const val = searchInput.value.trim();
+    clearBtn.classList.toggle("show", val.length > 0);
+    renderCatalog();
+    if (!val) { acBox.classList.remove("open"); return; }
+    const matches = PRODUCTS.filter(p => p.name.toLowerCase().includes(val.toLowerCase()) || p.category.toLowerCase().includes(val.toLowerCase())).slice(0, 6);
+    if (!matches.length) { acBox.classList.remove("open"); return; }
+    acBox.innerHTML = matches.map(p => `
+      <div class="ac-item" onclick="selectAutocomplete(${p.id})">
+        <img class="ac-thumb" src="images/${p.slug}.jpg" data-pid="${p.id}" data-step="0" onerror="handleImgError(this, ${p.id})" />
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;">${p.name}</div>
+          <div style="font-size:11.5px;color:#6b7280;">${p.category} • ${p.size}</div>
+        </div>
+        <div style="font-size:13px;font-weight:800;color:var(--gold-dark);">${kes(p.price)}</div>
+      </div>
+    `).join("");
+    acBox.classList.add("open");
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".nav-search-wrap")) acBox.classList.remove("open");
+  });
+  function selectAutocomplete(id) {
+    acBox.classList.remove("open");
+    openQuickView(id);
+  }
+  function clearSearch() {
+    searchInput.value = "";
+    clearBtn.classList.remove("show");
+    acBox.classList.remove("open");
+    renderCatalog();
+  }
+  function resetAllFilters() {
+    activeCategory = "All";
+    searchInput.value = "";
+    clearBtn.classList.remove("show");
+    document.getElementById("priceFilter").value = "all";
+    document.getElementById("sizeFilter").value = "all";
+    document.getElementById("sortFilter").value = "featured";
+    renderCategories();
+    renderCatalog();
+  }
+
+  // CART & WISHLIST
+  function updateQty(id, delta) {
+    const next = (cart[id] || 0) + delta;
+    if (next <= 0) delete cart[id];
+    else cart[id] = next;
+    localStorage.setItem("hb_cart", JSON.stringify(cart));
+    renderCatalog();
+    renderCart();
+    updateBadges();
+    if (delta > 0) showToast("Added to cart 🛒");
+  }
+
+  function toggleWish(id) {
+    if (wishlist.includes(id)) wishlist = wishlist.filter(x => x !== id);
+    else { wishlist.push(id); showToast("Saved to wishlist ❤️"); }
+    localStorage.setItem("hb_wish", JSON.stringify(wishlist));
+    renderCatalog();
+    renderWishlist();
+    updateBadges();
+  }
+
+  function getCartStats() {
+    let count = 0, subtotal = 0;
+    const items = [];
+    for (const [id, qty] of Object.entries(cart)) {
+      const p = PRODUCTS.find(x => x.id === Number(id));
+      if (p && qty > 0) {
+        count += qty;
+        subtotal += p.price * qty;
+        items.push({ ...p, qty });
+      }
+    }
+    const discount = Math.round(subtotal * 0.03);
+    const zone = DELIVERY_ZONES[deliveryZoneIdx];
+    const deliveryFee = items.length === 0 ? 0 : (zone.freeOver > 0 && subtotal >= zone.freeOver ? 0 : zone.fee);
+    const total = subtotal - discount + deliveryFee;
+    return { count, subtotal, discount, deliveryFee, total, items, zone };
+  }
+
+  function updateBadges() {
+    const { count, total } = getCartStats();
+    document.getElementById("cartCount").textContent = count;
+    document.getElementById("wishCount").textContent = wishlist.length;
+    const bar = document.getElementById("mobileCartBar");
+    if (count > 0 && window.innerWidth <= 900) {
+      bar.classList.add("show");
+      document.getElementById("mobileCartItems").textContent = `${count} item${count>1?'s':''}`;
+      document.getElementById("mobileCartTotal").textContent = kes(total);
+    } else {
+      bar.classList.remove("show");
+    }
+  }
+
+  function renderCart() {
+    const { items, subtotal, discount, deliveryFee, total, zone } = getCartStats();
+    const body = document.getElementById("cartBody");
+    const foot = document.getElementById("cartFoot");
+    if (!items.length) {
+      body.innerHTML = `<div style="text-align:center;padding:48px 12px;color:#6b7280;">
+        <div style="font-size:40px;margin-bottom:10px;">🛒</div>
+        <h3 style="color:#111827;margin-bottom:6px;">Your cart is empty</h3>
+        <p style="font-size:13px;">Add your favorite drinks to get 3% off automatically!</p>
+      </div>`;
+      foot.innerHTML = "";
+      return;
+    }
+    body.innerHTML = items.map(item => `
+      <div class="cart-item">
+        <img src="images/${item.slug}.jpg" data-pid="${item.id}" data-step="0" onerror="handleImgError(this, ${item.id})" />
+        <div style="flex:1;">
+          <div style="font-size:13.5px;font-weight:700;">${item.name}</div>
+          <div style="font-size:12px;color:#6b7280;">${item.size} • ${kes(item.price)} each</div>
+          <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;">
+            <div class="qty-stepper">
+              <button onclick="updateQty(${item.id}, -1)">−</button>
+              <span>${item.qty}</span>
+              <button onclick="updateQty(${item.id}, 1)">+</button>
+            </div>
+            <strong>${kes(item.price * item.qty)}</strong>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    foot.innerHTML = `
+      <div class="form-field">
+        <label>Delivery Estate (Near Donholm)</label>
+        <select onchange="deliveryZoneIdx=Number(this.value);renderCart();updateBadges();">
+          ${DELIVERY_ZONES.map((z,i) => `<option value="${i}" ${i===deliveryZoneIdx?'selected':''}>${z.name} (${z.fee===0?'FREE':kes(z.fee)})</option>`).join("")}
+        </select>
+      </div>
+      <div class="form-field">
+        <label>House / Court / Landmark & Phone</label>
+        <input id="custAddress" type="text" placeholder="e.g. Phase 8, House 42B — 07XX XXX XXX" />
+      </div>
+      <div class="summary-row"><span>Subtotal</span><span>${kes(subtotal)}</span></div>
+      <div class="summary-row" style="color:var(--green);font-weight:600;"><span>3% Online Discount</span><span>− ${kes(discount)}</span></div>
+      <div class="summary-row"><span>Delivery (${zone.name.split(" ")[0]})</span><span>${deliveryFee===0 ? '<strong style="color:var(--green)">FREE</strong>' : kes(deliveryFee)}</span></div>
+      <div class="summary-row total"><span>Total Payable</span><span>${kes(total)}</span></div>
+      <button class="btn-wa" onclick="checkoutWhatsApp()">💬 Order via WhatsApp (0704 872 806)</button>
+    `;
+  }
+
+  function checkoutWhatsApp() {
+    const { items, subtotal, discount, deliveryFee, total, zone } = getCartStats();
+    if (!items.length) return;
+    const addr = (document.getElementById("custAddress")?.value || "").trim() || "Will share pin on WhatsApp";
+    const orderId = "HB-" + Math.floor(1000 + Math.random() * 9000);
+    const lines = items.map(i => `• ${i.qty}x ${i.name} (${i.size}) = ${kes(i.price * i.qty)}`).join("\n");
+    const msg = `Hi HILLBOOZE Liquor Store! 🥃\nOrder Ref: ${orderId}\n\n${lines}\n\nSubtotal: ${kes(subtotal)}\n3% Online Discount: -${kes(discount)}\nDelivery (${zone.name}): ${deliveryFee===0?'FREE':kes(deliveryFee)}\n*TOTAL: ${kes(total)}*\n\nLocation: ${addr}`;
+
+    orders.unshift({ id: orderId, date: new Date().toLocaleString("en-KE"), total, items: items.map(i => ({ id: i.id, name: i.name, qty: i.qty })) });
+    localStorage.setItem("hb_orders", JSON.stringify(orders.slice(0, 15)));
+    renderOrders();
+    window.open("https://wa.me/254704872806?text=" + encodeURIComponent(msg), "_blank");
+    showToast("Opening WhatsApp with your order!");
+  }
+
+  function renderWishlist() {
+    const body = document.getElementById("wishlistBody");
+    const list = PRODUCTS.filter(p => wishlist.includes(p.id));
+    if (!list.length) {
+      body.innerHTML = `<div style="text-align:center;padding:48px 12px;color:#6b7280;">No saved drinks yet. Tap ♡ on any bottle!</div>`;
+      return;
+    }
+    body.innerHTML = list.map(p => `
+      <div class="cart-item">
+        <img src="images/${p.slug}.jpg" data-pid="${p.id}" data-step="0" onerror="handleImgError(this, ${p.id})" />
+        <div style="flex:1;">
+          <div style="font-size:13.5px;font-weight:700;">${p.name}</div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--gold-dark);">${kes(p.price)}</div>
+        </div>
+        <button class="add-btn" onclick="updateQty(${p.id},1)">+ Cart</button>
+      </div>
+    `).join("");
+  }
+
+  function renderOrders() {
+    const body = document.getElementById("ordersBody");
+    if (!orders.length) {
+      body.innerHTML = `<div style="text-align:center;padding:48px 12px;color:#6b7280;">No recent orders yet.</div>`;
+      return;
+    }
+    body.innerHTML = orders.map(o => `
+      <div style="border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:13.5px;">
+          <span>${o.id}</span>
+          <span style="color:var(--gold-dark);">${kes(o.total)}</span>
+        </div>
+        <div style="font-size:11.5px;color:#6b7280;margin:2px 0 8px;">${o.date}</div>
+        <div style="font-size:12.5px;color:#374151;margin-bottom:8px;">${o.items.map(i => `${i.qty}x ${i.name}`).join(", ")}</div>
+        <button class="btn-outline" style="padding:6px 12px;font-size:12px;" onclick='reorder(${JSON.stringify(o.items)})'>↻ Reorder</button>
+      </div>
+    `).join("");
+  }
+
+  function reorder(items) {
+    items.forEach(i => { cart[i.id] = (cart[i.id] || 0) + i.qty; });
+    localStorage.setItem("hb_cart", JSON.stringify(cart));
+    renderCatalog(); renderCart(); updateBadges();
+    openDrawer("cartDrawer");
+    showToast("Order items added to cart!");
+  }
+
+  // QUICK VIEW
+  function openQuickView(id) {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    const discounted = Math.round(p.price * 0.97);
+    document.getElementById("qvContent").innerHTML = `
+      <div class="qv-grid">
+        <div class="qv-img-box">
+          <img src="images/${p.slug}.jpg" data-pid="${p.id}" data-step="0" onerror="handleImgError(this, ${p.id})" alt="${p.name}" />
+        </div>
+        <div style="display:flex;flex-direction:column;">
+          <div style="display:flex;justify-content:space-between;align-items:start;">
+            <span class="card-cat">${p.category} • ${p.origin}</span>
+            <button class="close-btn" onclick="closeAllOverlays()">✕</button>
+          </div>
+          <h2 style="font-family:Montserrat,sans-serif;font-size:22px;margin:6px 0;">${p.name}</h2>
+          <div style="font-size:13px;color:#6b7280;margin-bottom:12px;">Volume: <strong>${p.size}</strong> • Alcohol: <strong>${p.abv}</strong></div>
+          <p style="font-size:14px;color:#374151;margin-bottom:16px;">${p.desc}</p>
+          <div style="background:var(--surface);padding:12px 14px;border-radius:12px;margin-bottom:16px;">
+            <div style="font-size:22px;font-weight:900;font-family:Montserrat,sans-serif;">${kes(p.price)}</div>
+            <div style="font-size:12.5px;color:var(--green);font-weight:700;">Pay ${kes(discounted)} with 3% online discount</div>
+          </div>
+          <div style="margin-top:auto;display:flex;gap:10px;">
+            <button class="btn-gold" style="flex:1;justify-content:center;" onclick="updateQty(${p.id},1);closeAllOverlays();openDrawer('cartDrawer');">🛒 Add to Cart</button>
+            <button class="btn-outline" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?'❤️ Saved':'♡ Save'}</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById("overlay").classList.add("open");
+    document.getElementById("qvModal").classList.add("open");
+  }
+
+  // PHOTO CHECKLIST MODAL
+  function openPhotoChecklist() {
+    document.getElementById("photoChecklistBody").innerHTML = PRODUCTS.map((p, idx) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid #f3f4f6;font-size:12.5px;background:${idx%2?'#f9fafb':'#fff'};">
+        <span><strong>${p.name}</strong> <span style="color:#6b7280;">(${p.category})</span></span>
+        <code style="background:#fef3c7;padding:2px 7px;border-radius:6px;color:#92400e;font-weight:600;">images/${p.slug}.jpg</code>
+      </div>
+    `).join("");
+    document.getElementById("overlay").classList.add("open");
+    document.getElementById("photoModal").classList.add("open");
+  }
+
+  // DRAWERS & TOAST
+  function openDrawer(id) {
+    closeAllOverlays();
+    document.getElementById("overlay").classList.add("open");
+    document.getElementById(id).classList.add("open");
+  }
+  function closeAllOverlays() {
+    document.getElementById("overlay").classList.remove("open");
+    document.querySelectorAll(".drawer, .modal").forEach(el => el.classList.remove("open"));
+  }
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  // INIT
+  renderHeroShowcase();
+  renderCategories();
+  renderCatalog();
+  renderCart();
+  renderWishlist();
+  renderOrders();
+  updateBadges();
+  window.addEventListener("resize", updateBadges);
+</script>
+</body>
+</html>
