@@ -2342,82 +2342,90 @@
     { name: "Store Pickup (Donholm)", fee: 0, freeOver: 0 }
   ];
 
-  // Category-matched real fallback photos (never a broken icon)
-  const CATEGORY_FALLBACK = {
-    "Whisky": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Johnnie_Walker_Black_Label_bottle.jpg/400px-Johnnie_Walker_Black_Label_bottle.jpg",
-    "Gin": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Tanqueray_bottle.jpg/400px-Tanqueray_bottle.jpg",
-    "Vodka": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Absolut_Vodka_bottle.jpg/400px-Absolut_Vodka_bottle.jpg",
-    "Rum": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Bacardi_Superior.jpg/400px-Bacardi_Superior.jpg",
-    "Wine": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Wine_bottle_and_glass.jpg/400px-Wine_bottle_and_glass.jpg",
-    "Cognac & Brandy": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Hennessy_VS_bottle.jpg/400px-Hennessy_VS_bottle.jpg",
-    "Liqueurs": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Baileys_Original_Irish_Cream.jpg/400px-Baileys_Original_Irish_Cream.jpg",
-    "Tequila": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Southern_Comfort.jpg/400px-Southern_Comfort.jpg",
-    "Beers & Ciders": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Heineken_bottle.jpg/400px-Heineken_bottle.jpg"
+  // GUARANTEED-WORKING STUDIO BOTTLE RENDERER (Zero broken images, instant load)
+  const BOTTLE_STYLES = {
+    "Whisky":          { glass: "#2b1d12", liquid: "#c26d1f", label: "#18181b", text: "#f59e0b", cap: "#d97706", shape: "square" },
+    "Gin":             { glass: "#d8eef5", liquid: "#eef9fc", label: "#0f2942", text: "#ffffff", cap: "#1e3a5f", shape: "tall" },
+    "Vodka":           { glass: "#e5ecf2", liquid: "#f8fafc", label: "#111827", text: "#ffffff", cap: "#dc2626", shape: "tall" },
+    "Rum":             { glass: "#3b2110", liquid: "#9a4a12", label: "#7c2d12", text: "#fef3c7", cap: "#b45309", shape: "classic" },
+    "Wine":            { glass: "#1f3322", liquid: "#6b0f1a", label: "#fffbeb", text: "#111827", cap: "#991b1b", shape: "wine" },
+    "Cognac & Brandy": { glass: "#361c0d", liquid: "#b45309", label: "#1c1917", text: "#fcd34d", cap: "#d97706", shape: "cognac" },
+    "Liqueurs":        { glass: "#271b15", liquid: "#78350f", label: "#451a03", text: "#fde68a", cap: "#b45309", shape: "classic" },
+    "Tequila":         { glass: "#e7e5e4", liquid: "#fef08a", label: "#14532d", text: "#fef08a", cap: "#92400e", shape: "square" },
+    "Beers & Ciders":  { glass: "#45230b", liquid: "#d97706", label: "#f59e0b", text: "#111827", cap: "#111827", shape: "beer" }
   };
+
+  function makeBottleSvgDataUri(p) {
+    const st = BOTTLE_STYLES[p.category] || BOTTLE_STYLES["Whisky"];
+    const name = p.name.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const words = name.split(" ");
+    const line1 = words.slice(0, 2).join(" ");
+    const line2 = words.slice(2, 4).join(" ");
+    const isWine = st.shape === "wine";
+    const isBeer = st.shape === "beer";
+    const isSquare = st.shape === "square";
+    const bodyPath = isBeer
+      ? "M76 28 H104 V62 C104 82 126 94 126 122 V246 C126 254 120 260 112 260 H68 C60 260 54 254 54 246 V122 C54 94 76 82 76 62 Z"
+      : isWine
+      ? "M78 20 H102 V80 C102 98 124 108 124 134 V252 C124 258 119 262 112 262 H68 C61 262 56 258 56 252 V134 C56 108 78 98 78 80 Z"
+      : isSquare
+      ? "M76 24 H104 V68 L130 92 V252 C130 258 125 262 118 262 H62 C55 262 50 258 50 252 V92 L76 68 Z"
+      : "M76 22 H104 V68 C104 82 128 92 128 116 V250 C128 257 122 262 115 262 H65 C58 262 52 257 52 250 V116 C52 92 76 82 76 68 Z";
+
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 280" width="180" height="280">
+      <defs>
+        <linearGradient id="g${p.id}" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="${st.glass}"/>
+          <stop offset="35%" stop-color="${st.liquid}"/>
+          <stop offset="75%" stop-color="${st.liquid}"/>
+          <stop offset="100%" stop-color="${st.glass}"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="90" cy="266" rx="44" ry="7" fill="rgba(15,17,21,0.12)"/>
+      <path d="${bodyPath}" fill="url(#g${p.id})" stroke="rgba(15,17,21,0.18)" stroke-width="2"/>
+      <rect x="75" y="16" width="30" height="26" rx="4" fill="${st.cap}"/>
+      <rect x="76" y="42" width="28" height="7" fill="#f59e0b" opacity="0.85"/>
+      <path d="M64 110 V244" stroke="rgba(255,255,255,0.28)" stroke-width="5" stroke-linecap="round"/>
+      <rect x="57" y="122" width="66" height="86" rx="6" fill="${st.label}" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="90" y="140" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="8" font-weight="800" fill="#f59e0b" letter-spacing="1">${p.category.toUpperCase().slice(0, 12)}</text>
+      <text x="90" y="162" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="10.5" font-weight="900" fill="${st.text}">${line1.slice(0, 14)}</text>
+      <text x="90" y="177" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="9.5" font-weight="700" fill="${st.text}" opacity="0.92">${line2.slice(0, 15)}</text>
+      <line x1="69" y1="188" x2="111" y2="188" stroke="#f59e0b" stroke-width="1" opacity="0.6"/>
+      <text x="90" y="201" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="${st.text}" opacity="0.8">${p.size} • ${p.abv}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
 
   // State
   let activeCategory = "All";
   let cart = JSON.parse(localStorage.getItem("hb_cart") || "{}");
   let wishlist = JSON.parse(localStorage.getItem("hb_wish") || "[]");
   let orders = JSON.parse(localStorage.getItem("hb_orders") || "[]");
-  let resolvedPhotos = JSON.parse(localStorage.getItem("hb_resolved_photos_v3") || "{}");
+  let resolvedPhotos = JSON.parse(localStorage.getItem("hb_resolved_photos_v4") || "{}");
   let deliveryZoneIdx = 0;
 
   const kes = (n) => "KES " + Number(n).toLocaleString("en-KE");
 
-  // SMART PHOTO LOADER:
-  // 1) First tries local images/<slug>.jpg (your uploaded stock photos on Render!)
-  // 2) If not found in images/, tries verified Wikimedia URL or cached Open Food Facts real bottle photo
-  // 3) If still missing, fetches real bottle photo live from Open Food Facts API and caches it
-  // 4) Final safety net: category-matched real bottle photo
-  function getFallbackSrc(p) {
-    return p.img || resolvedPhotos[p.slug] || CATEGORY_FALLBACK[p.category] || CATEGORY_FALLBACK["Whisky"];
+  function getBottleSrc(p) {
+    return resolvedPhotos[p.slug] || makeBottleSvgDataUri(p);
+  }
+
+  // Polite background enhancer: checks local images/<slug>.jpg first; if present on Render, swaps it in seamlessly
+  function checkLocalPhoto(p) {
+    if (resolvedPhotos[p.slug]) return;
+    const probe = new Image();
+    probe.onload = () => {
+      resolvedPhotos[p.slug] = `images/${p.slug}.jpg`;
+      document.querySelectorAll(`img[data-pid="${p.id}"]`).forEach(el => { el.src = `images/${p.slug}.jpg`; });
+    };
+    probe.src = `images/${p.slug}.jpg`;
   }
 
   function handleImgError(imgEl, productId) {
     const p = PRODUCTS.find(x => x.id === productId);
     if (!p) return;
-    const step = Number(imgEl.dataset.step || "0");
-    if (step === 0) {
-      // Local .jpg not present -> try .png
-      imgEl.dataset.step = "1";
-      imgEl.src = `images/${p.slug}.png`;
-    } else if (step === 1) {
-      // Local .png not present -> try verified Wikimedia or cached live photo
-      imgEl.dataset.step = "2";
-      if (p.img) {
-        imgEl.src = p.img;
-      } else if (resolvedPhotos[p.slug]) {
-        imgEl.src = resolvedPhotos[p.slug];
-      } else {
-        imgEl.src = CATEGORY_FALLBACK[p.category];
-        fetchRealPhoto(p, imgEl);
-      }
-    } else if (step === 2) {
-      imgEl.dataset.step = "3";
-      imgEl.src = CATEGORY_FALLBACK[p.category];
-    }
-  }
-
-  const inflight = {};
-  async function fetchRealPhoto(p, imgEl) {
-    if (inflight[p.slug]) return;
-    inflight[p.slug] = true;
-    try {
-      const q = encodeURIComponent(p.search || p.name);
-      const res = await fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${q}&search_simple=1&action=process&json=1&page_size=5`);
-      if (!res.ok) return;
-      const data = await res.json();
-      const match = (data.products || []).find(item => item.image_front_url || item.image_url);
-      if (match) {
-        const url = match.image_front_url || match.image_url;
-        resolvedPhotos[p.slug] = url;
-        localStorage.setItem("hb_resolved_photos_v3", JSON.stringify(resolvedPhotos));
-        document.querySelectorAll(`img[data-pid="${p.id}"]`).forEach(el => {
-          if (Number(el.dataset.step || "0") >= 2) el.src = url;
-        });
-      }
-    } catch (e) {}
+    imgEl.onerror = null;
+    imgEl.src = makeBottleSvgDataUri(p);
   }
 
   // AGE GATE
@@ -2438,7 +2446,7 @@
     const picks = PRODUCTS.slice(0, 6);
     document.getElementById("heroShowcase").innerHTML = picks.map(p => `
       <div class="hero-mini-card" onclick="openQuickView(${p.id})">
-        <img src="images/${p.slug}.jpg" data-pid="${p.id}" data-step="0" onerror="handleImgError(this, ${p.id})" alt="${p.name}" loading="lazy" />
+        <img src="${getBottleSrc(p)}" data-pid="${p.id}" data-step="0" onerror="handleImgError(this, ${p.id})" alt="${p.name}" loading="lazy" />
         <div class="hero-mini-name">${p.name}</div>
         <div class="hero-mini-price">${kes(p.price)}</div>
       </div>
@@ -2508,7 +2516,7 @@
           <div class="card-img-box" onclick="openQuickView(${p.id})">
             ${p.badge ? `<span class="card-badge ${p.badge==='Flyer Pick'?'gold':''}">${p.badge}</span>` : ''}
             <button class="wish-btn ${wished?'active':''}" onclick="event.stopPropagation();toggleWish(${p.id})" title="Save drink">${wished?'♥':'♡'}</button>
-            <img src="images/${p.slug}.jpg" data-pid="${p.id}" data-step="0" onerror="handleImgError(this, ${p.id})" alt="${p.name}" loading="lazy" />
+            <img src="${getBottleSrc(p)}" data-pid="${p.id}" data-step="0" onerror="handleImgError(this, ${p.id})" alt="${p.name}" loading="lazy" />
           </div>
           <div class="card-body">
             <div class="card-cat">${p.category}</div>
@@ -2547,7 +2555,7 @@
     if (!matches.length) { acBox.classList.remove("open"); return; }
     acBox.innerHTML = matches.map(p => `
       <div class="ac-item" onclick="selectAutocomplete(${p.id})">
-        <img class="ac-thumb" src="images/${p.slug}.jpg" data-pid="${p.id}" data-step="0" onerror="handleImgError(this, ${p.id})" />
+        <img class="ac-thumb" src="${getBottleSrc(p)}" data-pid="${p.id}" data-step="0" onerror="handleImgError(this, ${p.id})" />
         <div style="flex:1;">
           <div style="font-size:13px;font-weight:700;">${p.name}</div>
           <div style="font-size:11.5px;color:#6b7280;">${p.category} • ${p.size}</div>
@@ -2649,7 +2657,7 @@
     }
     body.innerHTML = items.map(item => `
       <div class="cart-item">
-        <img src="images/${item.slug}.jpg" data-pid="${item.id}" data-step="0" onerror="handleImgError(this, ${item.id})" />
+        <img src="${getBottleSrc(item)}" data-pid="${item.id}" data-step="0" onerror="handleImgError(this, ${item.id})" />
         <div style="flex:1;">
           <div style="font-size:13.5px;font-weight:700;">${item.name}</div>
           <div style="font-size:12px;color:#6b7280;">${item.size} • ${kes(item.price)} each</div>
@@ -2708,7 +2716,7 @@
     }
     body.innerHTML = list.map(p => `
       <div class="cart-item">
-        <img src="images/${p.slug}.jpg" data-pid="${p.id}" data-step="0" onerror="handleImgError(this, ${p.id})" />
+        <img src="${getBottleSrc(p)}" data-pid="${p.id}" data-step="0" onerror="handleImgError(this, ${p.id})" />
         <div style="flex:1;">
           <div style="font-size:13.5px;font-weight:700;">${p.name}</div>
           <div style="font-size:12.5px;font-weight:800;color:var(--gold-dark);">${kes(p.price)}</div>
@@ -2753,7 +2761,7 @@
     document.getElementById("qvContent").innerHTML = `
       <div class="qv-grid">
         <div class="qv-img-box">
-          <img src="images/${p.slug}.jpg" data-pid="${p.id}" data-step="0" onerror="handleImgError(this, ${p.id})" alt="${p.name}" />
+          <img src="${getBottleSrc(p)}" data-pid="${p.id}" data-step="0" onerror="handleImgError(this, ${p.id})" alt="${p.name}" />
         </div>
         <div style="display:flex;flex-direction:column;">
           <div style="display:flex;justify-content:space-between;align-items:start;">
