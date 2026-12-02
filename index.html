@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="theme-color" content="#ffffff" />
   <title>HILLBOOZE Liquor Store — Online Drinks Delivery Near Donholm, Nairobi</title>
   <meta name="description" content="Order genuine whisky, gin, wine, vodka, rum, cognac, tequila, and cold beers online at HILLBOOZE Liquor Store. 3% online discount & fast delivery near Donholm, Nairobi." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -10,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      color-scheme: light only;
       --bg: #ffffff;
       --surface: #f8f9fb;
       --surface-2: #f1f3f6;
@@ -37,7 +40,19 @@
       -webkit-font-smoothing: antialiased;
       padding-bottom: 76px;
     }
-    button, input, select { font-family: inherit; }
+    button, input, select {
+      font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+      color: var(--text);
+    }
+    select.filter-select, .form-field select {
+      background-color: #ffffff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23111827' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 30px;
+    }
     a { color: inherit; text-decoration: none; }
 
     /* TOP PROMO BAR */
@@ -857,24 +872,37 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* RESPONSIVE */
+    /* RESPONSIVE — Consistent White & Gold Theme Across All Devices */
     @media (max-width: 1024px) {
       .product-grid { grid-template-columns: repeat(3, 1fr); }
-      .hero-card { grid-template-columns: 1fr; padding: 26px 22px; }
+      .hero-card { grid-template-columns: 1fr; padding: 28px 24px; }
     }
     @media (max-width: 720px) {
-      .nav-inner { flex-wrap: wrap; padding: 10px 14px; }
+      .promo-bar { font-size: 11.5px; padding: 7px 12px; gap: 8px; }
+      .nav-inner { flex-wrap: wrap; padding: 10px 14px; gap: 10px; }
       .nav-search-wrap { order: 3; max-width: 100%; flex-basis: 100%; }
-      .brand-word { font-size: 20px; }
-      .icon-btn span.lbl { display: none; }
+      .brand-word { font-size: 21px; }
+      .icon-btn { height: 36px; padding: 0 11px; font-size: 12px; }
+      .icon-btn span.lbl { display: inline; font-size: 11.5px; }
+      .hero { margin-top: 14px; padding: 0 14px; }
+      .hero-card { padding: 22px 18px; border-radius: 18px; gap: 20px; }
+      .hero-script { font-size: 32px; }
+      .hero h1 { font-size: 30px; }
+      .hero p { font-size: 14px; margin-bottom: 16px; }
+      .hero-showcase { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .hero-mini-card { padding: 10px 8px; border-radius: 14px; }
+      .hero-mini-card img { height: 92px; }
+      .catalog-wrap { padding: 0 14px; margin-top: 20px; }
+      .filter-bar { padding: 12px; gap: 10px; }
+      .filter-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .filter-group select:last-child { grid-column: 1 / -1; }
       .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .card-img-box { height: 170px; padding: 12px; }
-      .card-body { padding: 10px; }
-      .card-title { font-size: 13px; min-height: 36px; }
-      .price-now { font-size: 14.5px; }
-      .add-btn { padding: 7px 10px; font-size: 12px; }
-      .hero-showcase { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .hero-mini-card img { height: 84px; }
+      .card { border-radius: 14px; }
+      .card-img-box { height: 180px; padding: 14px; }
+      .card-body { padding: 12px; }
+      .card-title { font-size: 13.5px; min-height: 38px; }
+      .price-now { font-size: 15px; }
+      .add-btn { padding: 8px 11px; font-size: 12px; }
       .qv-grid { grid-template-columns: 1fr; padding: 18px; }
       .qv-img-box { height: 220px; }
       .footer-inner { grid-template-columns: 1fr; }
